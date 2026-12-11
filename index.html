@@ -237,6 +237,7 @@ h1,.band .name{
 }
 .schedule-row .status{margin:3px 0 4px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6420;font-weight:700}
 .schedule-row .where{margin:0;font-weight:600;color:#222;font-size:.99rem;line-height:1.45}
+.schedule-row .where + .status{margin-top:14px}
 .schedule-note{border-top:1px solid transparent;border-image:var(--foil-soft) 1;margin-top:6px;padding-top:22px}
 .schedule-note h3{margin:0 0 8px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;font-weight:700}
 .schedule-note p{margin:0;color:#333;font-size:.99rem}
@@ -337,16 +338,23 @@ h1,.band .name{
   </div>
 
   <section class="schedule" id="weekly-schedule" aria-label="Weekly schedule" hidden>
-    <p class="kicker">Baitul Ghaffar</p>
+    <p class="kicker">Where I&rsquo;ll Be</p>
     <h2>Weekly Schedule</h2>
-    <p class="sub">Isha Prayer Schedule Notice</p>
-    <p class="intro">Please note that I will not be present at Baitul Ghaffar for Isha prayer on the following days:</p>
+    <p class="sub">Regular Weekly Commitments</p>
+    <p class="intro">Please note: on days marked &ldquo;Away for Isha Prayer,&rdquo; I will not be present at Baitul Ghaffar for Isha prayer.</p>
     <ul class="schedule-list">
       <li class="schedule-row" data-day="Monday">
         <div class="day">Monday</div>
         <div>
           <p class="status">Qur&rsquo;an Class</p>
-          <p class="where">Qur&rsquo;an class after Isha at Baitul Ghaffar</p>
+          <p class="where">Qur&rsquo;an class after Isha at Baitul Ghaffar &mdash; Kleinburg North &amp; South</p>
+        </div>
+      </li>
+      <li class="schedule-row" data-day="Tuesday">
+        <div class="day">Tuesday</div>
+        <div>
+          <p class="status">Atfal Class</p>
+          <p class="where">Atfal Class for Kleinburg North &amp; South at Baitul Ghaff&#257;r</p>
         </div>
       </li>
       <li class="schedule-row" data-day="Wednesday">
@@ -363,11 +371,27 @@ h1,.band .name{
           <p class="where">Leading Isha at Woodbridge West</p>
         </div>
       </li>
+      <li class="schedule-row" data-day="Friday">
+        <div class="day">Friday</div>
+        <div>
+          <p class="status">Jumu&rsquo;ah Prayer</p>
+          <p class="where">Leading Jumu&rsquo;ah in Toronto at 1:30 pm</p>
+          <p class="status">Away for Isha Prayer</p>
+          <p class="where">Atfal Class for Woodbridge West &amp; East</p>
+        </div>
+      </li>
       <li class="schedule-row" data-day="Saturday">
         <div class="day">Saturday</div>
         <div>
           <p class="status">Away for Isha Prayer</p>
           <p class="where">Leading Isha at Woodbridge South</p>
+        </div>
+      </li>
+      <li class="schedule-row" data-day="Sunday">
+        <div class="day">Sunday</div>
+        <div>
+          <p class="status">Khuddam Korner</p>
+          <p class="where">Sunday morning after Fajr &mdash; Kleinburg North &amp; South</p>
         </div>
       </li>
     </ul>
