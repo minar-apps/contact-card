@@ -161,7 +161,7 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
   position:fixed;left:50%;z-index:40;transform:translateX(-50%);
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   width:min(484px,calc(100vw - 24px));
-  display:grid;grid-template-columns:1fr 1fr 1fr;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
   background:rgba(20,21,23,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border:1px solid rgba(194,160,92,.75);
   box-shadow:0 18px 42px rgba(0,0,0,.42),0 4px 14px rgba(0,0,0,.28);
@@ -259,6 +259,16 @@ h1,.band .name{
 .schedule-row .status{margin:3px 0 4px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6420;font-weight:700}
 .schedule-row .where{margin:0;font-weight:600;color:#222;font-size:.99rem;line-height:1.45}
 .schedule-row .where + .status{margin-top:14px}
+/* ask a question */
+.ask{background-color:#fcfcfb;margin-top:22px;color:#1a1a1a;scroll-margin-top:18px;position:relative;padding:40px 30px 36px;box-shadow:0 24px 50px rgba(0,0,0,.24),0 3px 12px rgba(0,0,0,.14)}
+.ask::before{content:"";position:absolute;inset:10px;border:1px solid transparent;border-image:var(--foil-soft) 1;opacity:.65;pointer-events:none}
+.ask .kicker{margin:0 0 18px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;font-weight:600}
+.ask h2{margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.15}
+.ask h2::after{content:"";display:block;width:44px;height:1px;background:var(--foil);margin:14px 0 18px}
+.ask p{margin:0 0 14px;color:#333;font-size:.99rem}
+.ask .ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;position:relative;z-index:1}
+@media (max-width:560px){.ask{padding-left:20px;padding-right:20px}.ask .ask-actions{grid-template-columns:1fr}}
+
 .schedule-note{border-top:1px solid transparent;border-image:var(--foil-soft) 1;margin-top:6px;padding-top:22px}
 .schedule-note h3{margin:0 0 8px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;font-weight:700}
 .schedule-note p{margin:0;color:#333;font-size:.99rem}
@@ -422,6 +432,18 @@ h1,.band .name{
     </div>
   </section>
 
+
+  <section class="ask" id="ask-question" aria-label="Ask an Islamic question">
+    <p class="kicker">Questions Welcome</p>
+    <h2>Ask an Islamic Question</h2>
+    <p>Have a question about Islam or Ahmadiyyat? You can ask with your name, or completely anonymously &mdash; whatever you are comfortable with.</p>
+    <p>Answers to anonymous questions are posted on the Answers page, without any names, so everyone can benefit.</p>
+    <div class="ask-actions">
+      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe51kJ2m7WhxVYEKwKi8EP0qUBgph79u2FObY2Yw3UYsepWsA/viewform" target="_blank" rel="noopener">Ask a Question</a>
+      <a class="btn" href="answers/">View Answers</a>
+    </div>
+  </section>
+
   <section class="qr" aria-label="Scan to save">
     <h2>Scan to save my contact</h2>
     <img src="data:image/png;base64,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" alt="QR code containing Mustjab Qasim Kang's contact details">
@@ -447,6 +469,10 @@ h1,.band .name{
   <a href="https://www.instagram.com/mustjab_qasim_/" target="_blank" rel="noopener" aria-label="Follow me on Instagram, mustjab_qasim_">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
     Instagram
+  </a>
+  <a href="#ask-question" aria-label="Ask an Islamic question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Ask
   </a>
 </nav>
 
