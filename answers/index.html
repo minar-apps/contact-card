@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Answers to Your Questions — Mustjab Qasim Kang</title>
+<title>Ask &amp; Answers — Mustjab Qasim Kang</title>
 <meta name="description" content="Answers to Islamic questions asked anonymously, answered by Mustjab Qasim Kang, Murabbi Silsila, Vaughan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,12 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .floating-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:9px 4px;border-left:1px solid rgba(194,160,92,.28);color:#fff;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-align:center}
 .floating-bar a:first-child{border-left:0}
 .floating-bar svg{width:21px;height:21px;color:var(--gold-light)}
+
+.form-frame{position:relative;z-index:1;width:100%;height:1650px;border:1px solid rgba(194,160,92,.65);background:#fff}
+.sheet h2.section-title{margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.15;color:#111}
+.sheet h2.section-title::after{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:14px 0 18px}
+.sheet .kicker-dark{margin:0 0 14px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;font-weight:600}
+@media (max-width:560px){.form-frame{height:1850px}}
 @media (max-width:560px){.panel,.sheet{padding-left:20px;padding-right:20px}h1{font-size:2rem}}
 </style>
 </head>
@@ -48,12 +54,21 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 <main class="wrap">
   <section class="panel">
     <p class="kicker">Mustjab Qasim Kang &middot; Murabbi Silsila, Vaughan</p>
-    <h1>Answers to Your Questions</h1>
+    <h1>Ask &amp; Answers</h1>
     <div class="rule" aria-hidden="true"></div>
-    <p>Questions asked anonymously are answered here, without any names, so that everyone can benefit. Jazakumullah for asking.</p>
+    <p>Ask an Islamic question below — with your name, or completely anonymously. Answers to anonymous questions are posted on this page, without any names, so everyone can benefit.</p>
   </section>
 
-  <section class="sheet" aria-label="Questions and answers">
+
+  <section class="sheet" id="ask" aria-label="Ask an Islamic question">
+    <p class="kicker-dark">Questions Welcome</p>
+    <h2 class="section-title">Ask an Islamic Question</h2>
+    <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSe51kJ2m7WhxVYEKwKi8EP0qUBgph79u2FObY2Yw3UYsepWsA/viewform?embedded=true" title="Ask an Islamic Question">Loading&hellip;</iframe>
+  </section>
+
+  <section class="sheet" id="answers" aria-label="Questions and answers">
+    <p class="kicker-dark">Answered Questions</p>
+    <h2 class="section-title">Answers</h2>
     <input class="search" id="qa-search" type="search" placeholder="Search questions and answers&hellip;" aria-label="Search questions and answers">
     <div id="qa-list">
       <!-- Add each answered question as an article like this:
@@ -76,7 +91,7 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
     Contact Card
   </a>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSe51kJ2m7WhxVYEKwKi8EP0qUBgph79u2FObY2Yw3UYsepWsA/viewform" target="_blank" rel="noopener" aria-label="Ask an Islamic question">
+  <a href="#ask" aria-label="Ask an Islamic question">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     Ask
   </a>
