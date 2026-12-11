@@ -41,11 +41,36 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .floating-bar a:first-child{border-left:0}
 .floating-bar svg{width:21px;height:21px;color:var(--gold-light)}
 
-.form-frame{position:relative;z-index:1;width:100%;height:1650px;border:1px solid rgba(194,160,92,.65);background:#fff}
+
 .sheet h2.section-title{margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.15;color:#111}
 .sheet h2.section-title::after{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:14px 0 18px}
 .sheet .kicker-dark{margin:0 0 14px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;font-weight:600}
-@media (max-width:560px){.form-frame{height:1850px}}
+.ask-form{position:relative;z-index:1}
+.ask-form label{display:block;margin:20px 0 8px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6420;font-weight:700}
+.ask-form label .opt{letter-spacing:.02em;text-transform:none;color:#777;font-weight:600}
+.ask-form textarea,.ask-form input[type="text"]{width:100%;padding:14px;font:inherit;font-size:1rem;color:#111;background:#fff;border:1px solid rgba(138,109,47,.65);border-radius:0;appearance:none;-webkit-appearance:none}
+.ask-form textarea{min-height:150px;resize:vertical;line-height:1.55}
+.ask-form textarea:focus,.ask-form input[type="text"]:focus{outline:2px solid rgba(194,160,92,.55);outline-offset:1px;border-color:var(--gold-deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;letter-spacing:.02em;text-transform:none;font-size:.9rem;font-weight:600;color:#222}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border:1px solid rgba(138,109,47,.65);background:#fff;cursor:pointer}
+.chips input:checked + span{background:#17181a;color:var(--gold-light);border-color:#17181a}
+.choices{display:grid;gap:8px}
+.choices label{margin:0;letter-spacing:.02em;text-transform:none;font-size:.95rem;font-weight:600;color:#222}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices span{display:block;padding:13px 15px;border:1px solid rgba(138,109,47,.65);background:#fff;cursor:pointer;line-height:1.4}
+.choices input:checked + span{background:#17181a;color:#fff;border-color:#17181a;box-shadow:inset 3px 0 0 var(--gold)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.two-col{grid-template-columns:1fr}}
+.submit-btn{width:100%;margin-top:26px;padding:16px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:.04em;color:var(--gold-light);background:#17181a;border:1px solid var(--gold);cursor:pointer}
+.submit-btn:active{background:#26282c}
+.submit-btn[disabled]{opacity:.6;cursor:wait}
+.form-note{margin:14px 0 0;text-align:center;color:#555;font-size:.9rem}
+.form-thanks{display:none;text-align:center;padding:34px 10px 22px}
+.form-thanks strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9rem;font-weight:600;color:#111;margin-bottom:8px}
+.form-thanks p{margin:0 auto;max-width:420px;color:#333}
+.form-error{display:none;margin:16px 0 0;padding:13px 15px;border:1px solid #b3261e;color:#7a1a14;background:#fdf3f2;font-size:.93rem}
 @media (max-width:560px){.panel,.sheet{padding-left:20px;padding-right:20px}h1{font-size:2rem}}
 </style>
 </head>
@@ -63,7 +88,47 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
   <section class="sheet" id="ask" aria-label="Ask an Islamic question">
     <p class="kicker-dark">Questions Welcome</p>
     <h2 class="section-title">Ask an Islamic Question</h2>
-    <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSe51kJ2m7WhxVYEKwKi8EP0qUBgph79u2FObY2Yw3UYsepWsA/viewform?embedded=true" title="Ask an Islamic Question">Loading&hellip;</iframe>
+
+    <form class="ask-form" id="ask-form" novalidate>
+      <label for="q-question">Your question</label>
+      <textarea id="q-question" name="entry.1121432961" placeholder="Write your question in your own words. There are no silly questions&hellip;" required></textarea>
+
+      <label>What is your question about? <span class="opt">(optional)</span></label>
+      <div class="chips" role="radiogroup" aria-label="What is your question about?">
+        <label><input type="radio" name="entry.566077508" value="Holy Qur'an"><span>Holy Qur&rsquo;an</span></label>
+        <label><input type="radio" name="entry.566077508" value="Hadith"><span>Hadith</span></label>
+        <label><input type="radio" name="entry.566077508" value="Prayer and worship"><span>Prayer &amp; worship</span></label>
+        <label><input type="radio" name="entry.566077508" value="Beliefs / Ahmadiyyat"><span>Beliefs / Ahmadiyyat</span></label>
+        <label><input type="radio" name="entry.566077508" value="Family and daily life"><span>Family &amp; daily life</span></label>
+        <label><input type="radio" name="entry.566077508" value="Other"><span>Other</span></label>
+      </div>
+
+      <label>How would you like to receive the answer?</label>
+      <div class="choices" role="radiogroup" aria-label="How would you like to receive the answer?">
+        <label><input type="radio" name="entry.1510328661" value="Post the answer anonymously on the Answers page" checked><span>Post the answer anonymously on this page</span></label>
+        <label><input type="radio" name="entry.1510328661" value="Reply to me privately (I will leave my contact details below)"><span>Reply to me privately</span></label>
+        <label><input type="radio" name="entry.1510328661" value="Either is fine"><span>Either is fine</span></label>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label for="q-name">Your name <span class="opt">(optional)</span></label>
+          <input type="text" id="q-name" name="entry.1333936995" placeholder="Leave blank to stay anonymous" autocomplete="name">
+        </div>
+        <div>
+          <label for="q-contact">Contact for a private reply <span class="opt">(optional)</span></label>
+          <input type="text" id="q-contact" name="entry.1221238160" placeholder="WhatsApp number or email">
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit" id="q-submit">Send Question</button>
+      <p class="form-error" id="q-error" role="alert"></p>
+      <p class="form-note">No sign-in needed. Your email is not collected.</p>
+    </form>
+    <div class="form-thanks" id="q-thanks" role="status">
+      <strong>Jazakumullah for asking</strong>
+      <p>Your question has been received. If you chose an anonymous answer, please check back on this page, Insha&rsquo;Allah.</p>
+    </div>
   </section>
 
   <section class="sheet" id="answers" aria-label="Questions and answers">
@@ -111,6 +176,41 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     for (var i = 0; i < items.length; i++) {
       items[i].style.display = items[i].textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
     }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('ask-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var question = document.getElementById('q-question');
+    var error = document.getElementById('q-error');
+    var btn = document.getElementById('q-submit');
+    error.style.display = 'none';
+    if (!question.value.trim()) {
+      error.textContent = 'Please write your question first.';
+      error.style.display = 'block';
+      question.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    var data = new FormData(form);
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSe51kJ2m7WhxVYEKwKi8EP0qUBgph79u2FObY2Yw3UYsepWsA/formResponse', {
+      method: 'POST', mode: 'no-cors', body: data
+    }).then(function () {
+      form.style.display = 'none';
+      document.getElementById('q-thanks').style.display = 'block';
+      document.getElementById('ask').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send Question';
+      error.textContent = 'Sorry, your question could not be sent. Please check your connection and try again, or message me on WhatsApp.';
+      error.style.display = 'block';
+    });
   });
 })();
 </script>
