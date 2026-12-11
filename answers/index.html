@@ -67,6 +67,8 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .submit-btn:active{background:#26282c}
 .submit-btn[disabled]{opacity:.6;cursor:wait}
 .form-note{margin:14px 0 0;text-align:center;color:#555;font-size:.9rem}
+.word-count{margin:6px 0 0;text-align:right;color:#777;font-size:.85rem;font-weight:600}
+.word-count.over{color:#b3261e}
 .form-thanks{display:none;text-align:center;padding:34px 10px 22px}
 .form-thanks strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9rem;font-weight:600;color:#111;margin-bottom:8px}
 .form-thanks p{margin:0 auto;max-width:420px;color:#333}
@@ -91,7 +93,8 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 
     <form class="ask-form" id="ask-form" novalidate>
       <label for="q-question">Your question</label>
-      <textarea id="q-question" name="entry.1121432961" placeholder="Write your question in your own words. There are no silly questions&hellip;" required></textarea>
+      <textarea id="q-question" name="entry.1121432961" placeholder="Write your question in your own words (up to 150 words). There are no silly questions&hellip;" required aria-describedby="q-count"></textarea>
+      <p class="word-count" id="q-count">0 / 150 words</p>
 
       <label>What is your question about? <span class="opt">(optional)</span></label>
       <div class="chips" role="radiogroup" aria-label="What is your question about?">
@@ -184,6 +187,17 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 (function () {
   var form = document.getElementById('ask-form');
   if (!form) return;
+  function countWords(text) {
+    var words = text.trim().match(/\S+/g);
+    return words ? words.length : 0;
+  }
+  var questionBox = document.getElementById('q-question');
+  var counter = document.getElementById('q-count');
+  questionBox.addEventListener('input', function () {
+    var n = countWords(questionBox.value);
+    counter.textContent = n + ' / 150 words';
+    counter.className = 'word-count' + (n > 150 ? ' over' : '');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var question = document.getElementById('q-question');
@@ -192,6 +206,12 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     error.style.display = 'none';
     if (!question.value.trim()) {
       error.textContent = 'Please write your question first.';
+      error.style.display = 'block';
+      question.focus();
+      return;
+    }
+    if (countWords(question.value) > 150) {
+      error.textContent = 'Please keep your question to 150 words or fewer.';
       error.style.display = 'block';
       question.focus();
       return;
