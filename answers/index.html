@@ -113,9 +113,38 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .loading{margin:26px 0 6px;text-align:center;color:#555}
 @media (max-width:560px){.article-head h2{font-size:1.9rem}.article-body{font-size:1.02rem;text-align:left}}
 
+
+/* Easier reading: Short Answer / Detailed Answer */
+#read-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:60;transition:width .1s linear}
+.synopsis{background:#fbf7ec;border-color:rgba(194,160,92,.75);padding:26px 26px 14px}
+.synopsis h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-transform:none;color:#111;margin-bottom:4px}
+.synopsis .short-intro{margin:0 0 16px;color:#666;font-size:.9rem;font-style:italic}
+.synopsis li{margin-bottom:16px;line-height:1.65}
+.synopsis li::marker{color:var(--gold-deep);font-weight:700}
+.contents{margin:0 0 8px;padding:22px 26px;background:#fff;border:1px solid rgba(194,160,92,.45);position:relative;z-index:1}
+.contents h3{margin:0 0 12px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420}
+.contents ol{margin:0;padding-left:22px}
+.contents li{margin:0 0 9px;line-height:1.45}
+.contents li::marker{color:#8a6420;font-weight:700}
+.contents a{color:#111;text-decoration:none}
+.contents a:active{color:#8a6420}
+.section-label{margin:40px 0 6px;text-align:center;position:relative;z-index:1}
+.section-label h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.9rem;color:#111}
+.section-label p{margin:8px auto 0;max-width:440px;color:#666;font-size:.92rem;font-style:italic}
+.section-label::after{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:18px auto 26px}
+.text-size{display:flex;justify-content:center;gap:8px;margin:0 0 26px;position:relative;z-index:1}
+.text-size button{font:inherit;font-weight:700;color:#8a6420;background:#fff;border:1px solid rgba(138,109,47,.6);padding:8px 16px;cursor:pointer}
+.text-size button:active{background:#17181a;color:var(--gold-light)}
+.article-body{font-size:var(--article-size,1.08rem);line-height:1.85}
+.article-body p{margin-bottom:22px}
+.article-body h3{margin-top:44px;padding-top:26px;border-top:1px solid rgba(194,160,92,.4);scroll-margin-top:24px}
+.article-body blockquote{background:#fbf7ec;padding:20px 22px;margin:28px 0}
+.back-top{display:block;text-align:center;margin:34px 0 0;color:#8a6420;font-weight:700;text-decoration:none;position:relative;z-index:1}
+@media (max-width:560px){.article-body{font-size:var(--article-size,1.05rem);line-height:1.8}}
 </style>
 </head>
 <body>
+<div id="read-progress" aria-hidden="true"></div>
 <div class="split" aria-hidden="true"></div>
 <main class="wrap">
   <section class="panel">
@@ -230,10 +259,11 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
   }
   function bodyHtml(text) {
     var blocks = String(text || '').split(/\n\s*\n/);
+    var sectionNo = 0;
     return blocks.map(function (b) {
       b = b.trim();
       if (!b) return '';
-      if (b.indexOf('## ') === 0) return '<h3>' + inline(b.slice(3).trim()) + '</h3>';
+      if (b.indexOf('## ') === 0) { sectionNo++; return '<h3 id="section-' + sectionNo + '">' + inline(b.slice(3).trim()) + '</h3>'; }
       if (b.indexOf('> ') === 0) return '<blockquote><p>' + inline(b.replace(/^>\s?/gm, '')) + '</p></blockquote>';
       return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
     }).join('');
@@ -241,9 +271,17 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
   function synopsisHtml(text) {
     var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     if (!lines.length) return '';
-    return '<div class="synopsis"><h3>Synopsis</h3><ul>' +
+    return '<div class="synopsis"><h3>The Short Answer</h3><p class="short-intro">The essentials, in brief.</p><ul>' +
       lines.map(function (l) { return '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>'; }).join('') +
       '</ul></div>';
+  }
+  function contentsHtml(text) {
+    var heads = String(text || '').split(/\n/).filter(function (l) { return l.trim().indexOf('## ') === 0; })
+      .map(function (l) { return l.trim().slice(3).replace(/^\d+\.\s*/, ''); });
+    if (heads.length < 2) return '';
+    return '<nav class="contents" aria-label="In this answer"><h3>In This Answer</h3><ol>' +
+      heads.map(function (h, i) { return '<li><a href="#section-' + (i + 1) + '">' + inline(h) + '</a></li>'; }).join('') +
+      '</ol></nav>';
   }
   function furtherHtml(text) {
     var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
@@ -296,8 +334,12 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
       '</div>' +
       (a.question ? '<div class="question-box"><p class="q-label">Question Asked Anonymously</p><p class="q-text">&ldquo;' + esc(a.question) + '&rdquo;</p></div>' : '') +
       synopsisHtml(a.synopsis) +
+      contentsHtml(a.answer) +
+      '<div class="section-label"><h3>The Detailed Answer</h3><p>Read as much or as little as you like &mdash; each section stands on its own.</p></div>' +
+      '<div class="text-size" aria-label="Text size"><button type="button" id="text-smaller">A&minus;</button><button type="button" id="text-bigger">A+</button></div>' +
       '<div class="article-body">' + bodyHtml(a.answer) + '</div>' +
       furtherHtml(a.further) +
+      '<a class="back-top" href="#" id="back-top">Back to top &uarr;</a>' +
       '<button class="share-btn" id="share-answer" type="button">Share This Answer</button>';
     var btn = document.getElementById('share-answer');
     btn.addEventListener('click', function () {
@@ -308,6 +350,11 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
         navigator.clipboard.writeText(url).then(function () { btn.textContent = 'Link Copied'; });
       }
     });
+    var size = 1.08;
+    function setSize() { articleContent.style.setProperty('--article-size', size.toFixed(2) + 'rem'); }
+    document.getElementById('text-bigger').addEventListener('click', function () { size = Math.min(1.35, size + 0.07); setSize(); });
+    document.getElementById('text-smaller').addEventListener('click', function () { size = Math.max(0.95, size - 0.07); setSize(); });
+    document.getElementById('back-top').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     window.scrollTo(0, 0);
   }
   function showList() {
@@ -331,6 +378,12 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     answersSection.scrollIntoView({ block: 'start' });
   });
   window.addEventListener('popstate', route);
+  window.addEventListener('scroll', function () {
+    var bar = document.getElementById('read-progress');
+    if (!bar || articleView.style.display !== 'block') { if (bar) bar.style.width = '0'; return; }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+  }, { passive: true });
   if (searchEl) searchEl.addEventListener('input', function () { renderList(searchEl.value); });
 
   var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Published';
