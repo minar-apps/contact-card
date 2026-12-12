@@ -74,6 +74,45 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .form-thanks p{margin:0 auto;max-width:420px;color:#333}
 .form-error{display:none;margin:16px 0 0;padding:13px 15px;border:1px solid #b3261e;color:#7a1a14;background:#fdf3f2;font-size:.93rem}
 @media (max-width:560px){.panel,.sheet{padding-left:20px;padding-right:20px}h1{font-size:2rem}}
+
+/* Article-style answers (Al Hakam / Review of Religions inspired) */
+.article-card{display:block;padding:26px 0;border-top:1px solid rgba(194,160,92,.45);color:#111;text-decoration:none;position:relative;z-index:1}
+.article-card:first-of-type{border-top:0}
+.article-card .meta{margin:0 0 8px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6420;font-weight:700}
+.article-card h3{margin:0 0 10px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.65rem;line-height:1.2}
+.article-card .standfirst{margin:0 0 12px;color:#333;font-size:.98rem}
+.article-card .byline{margin:0;color:#666;font-size:.85rem}
+.article-card .read{margin:12px 0 0;color:#8a6420;font-weight:700;font-size:.9rem;letter-spacing:.04em}
+#article-view{display:none}
+.back-link{display:inline-block;margin:0 0 22px;color:#8a6420;font-weight:700;text-decoration:none;font-size:.92rem;position:relative;z-index:1}
+.article-head{text-align:center;position:relative;z-index:1}
+.article-head .meta{margin:0 0 14px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#8a6420;font-weight:700}
+.article-head h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.25rem;line-height:1.15;color:#111}
+.article-head .standfirst{margin:18px auto 0;max-width:520px;color:#333;font-size:1.02rem;font-style:italic}
+.article-head .byline{margin:20px 0 0;color:#111;font-weight:700}
+.article-head .dateline{margin:4px 0 0;color:#666;font-size:.88rem}
+.question-box{margin:30px 0;padding:20px 22px;background:#f3eee2;border-left:3px solid var(--gold);position:relative;z-index:1}
+.question-box p{margin:0}
+.question-box .q-label{margin:0 0 6px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6420;font-weight:700}
+.question-box .q-text{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;line-height:1.3}
+.synopsis{margin:0 0 34px;padding:24px 24px 12px;border:1px solid rgba(194,160,92,.6);background:#fff;position:relative;z-index:1}
+.synopsis h3{margin:0 0 14px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420}
+.synopsis ul{margin:0;padding-left:20px}
+.synopsis li{margin:0 0 12px;color:#222;font-size:.96rem}
+.article-body{position:relative;z-index:1;font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.75;color:#1a1a1a;text-align:justify;hyphens:auto}
+.article-body p{margin:0 0 18px}
+.article-body h3{margin:34px 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.55rem;line-height:1.25;text-align:left;color:#111}
+.article-body blockquote{margin:24px 0;padding:6px 0 6px 22px;border-left:3px solid var(--gold);font-style:italic;color:#222;text-align:left}
+.article-body blockquote p{margin:0}
+.further{margin-top:38px;padding-top:24px;border-top:1px solid rgba(194,160,92,.55);position:relative;z-index:1}
+.further h3{margin:0 0 12px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6420}
+.further ul{margin:0;padding-left:20px}
+.further li{margin:0 0 10px}
+.further a{color:#111;text-decoration-color:var(--gold);text-underline-offset:3px}
+.share-btn{width:100%;margin-top:30px;padding:15px;font:inherit;font-weight:700;letter-spacing:.04em;color:var(--gold-light);background:#17181a;border:1px solid var(--gold);cursor:pointer;position:relative;z-index:1}
+.loading{margin:26px 0 6px;text-align:center;color:#555}
+@media (max-width:560px){.article-head h2{font-size:1.9rem}.article-body{font-size:1.02rem;text-align:left}}
+
 </style>
 </head>
 <body>
@@ -138,17 +177,12 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     <p class="kicker-dark">Answered Questions</p>
     <h2 class="section-title">Answers</h2>
     <input class="search" id="qa-search" type="search" placeholder="Search questions and answers&hellip;" aria-label="Search questions and answers">
-    <div id="qa-list">
-      <!-- Add each answered question as an article like this:
-      <article class="qa">
-        <p class="meta">Category &middot; Date</p>
-        <h2>The question, exactly as asked or lightly tidied?</h2>
-        <p>The answer.</p>
-        <p class="refs">References: &hellip;</p>
-      </article>
-      -->
-      <p class="empty" id="qa-empty"><strong>No answers posted yet</strong>Ask a question and check back here for the answer, Insha&rsquo;Allah.</p>
-    </div>
+    <div id="qa-list"><p class="loading">Loading answers&hellip;</p></div>
+  </section>
+
+  <section class="sheet" id="article-view" aria-label="Answer article">
+    <a class="back-link" href="#answers" id="article-back">&larr; All Answers</a>
+    <div id="article-content"></div>
   </section>
 
   <footer>Mustjab Qasim Kang &middot; Murabbi Silsila, Vaughan</footer>
@@ -171,14 +205,153 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 
 <script>
 (function () {
-  var search = document.getElementById('qa-search');
-  var items = document.querySelectorAll('#qa-list .qa');
-  if (!search || !items.length) { if (search) search.style.display = 'none'; return; }
-  search.addEventListener('input', function () {
-    var q = search.value.trim().toLowerCase();
-    for (var i = 0; i < items.length; i++) {
-      items[i].style.display = items[i].textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+  var SHEET_ID = '1sEx6U4wFbAaUe1_TrTcHP-ZO1UL4X5I3ENCTRxwjXcQ';
+  var listEl = document.getElementById('qa-list');
+  var searchEl = document.getElementById('qa-search');
+  var answersSection = document.getElementById('answers');
+  var articleView = document.getElementById('article-view');
+  var articleContent = document.getElementById('article-content');
+  var articles = [];
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function inline(t) {
+    return esc(t)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+  function slugify(t) {
+    return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  }
+  function readMins(a) {
+    var words = ((a.answer || '') + ' ' + (a.synopsis || '')).split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  }
+  function bodyHtml(text) {
+    var blocks = String(text || '').split(/\n\s*\n/);
+    return blocks.map(function (b) {
+      b = b.trim();
+      if (!b) return '';
+      if (b.indexOf('## ') === 0) return '<h3>' + inline(b.slice(3).trim()) + '</h3>';
+      if (b.indexOf('> ') === 0) return '<blockquote><p>' + inline(b.replace(/^>\s?/gm, '')) + '</p></blockquote>';
+      return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
+    }).join('');
+  }
+  function synopsisHtml(text) {
+    var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    return '<div class="synopsis"><h3>Synopsis</h3><ul>' +
+      lines.map(function (l) { return '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>'; }).join('') +
+      '</ul></div>';
+  }
+  function furtherHtml(text) {
+    var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    var items = lines.map(function (l) {
+      var parts = l.split('|');
+      if (parts.length >= 2 && /^https?:\/\//.test(parts[1].trim())) {
+        return '<li><a href="' + esc(parts[1].trim()) + '" target="_blank" rel="noopener">' + inline(parts[0].trim()) + '</a></li>';
+      }
+      return '<li>' + inline(l) + '</li>';
+    }).join('');
+    return '<div class="further"><h3>Further Reading</h3><ul>' + items + '</ul></div>';
+  }
+  function renderList(filter) {
+    var q = (filter || '').trim().toLowerCase();
+    var shown = articles.filter(function (a) {
+      return !q || (a.title + ' ' + a.question + ' ' + a.category + ' ' + a.answer).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!articles.length) {
+      listEl.innerHTML = '<p class="empty"><strong>No answers posted yet</strong>Ask a question and check back here for the answer, Insha&rsquo;Allah.</p>';
+      if (searchEl) searchEl.style.display = 'none';
+      return;
     }
+    if (!shown.length) {
+      listEl.innerHTML = '<p class="empty"><strong>No answers found</strong>Try a different search.</p>';
+      return;
+    }
+    listEl.innerHTML = shown.map(function (a) {
+      return '<a class="article-card" href="?answer=' + encodeURIComponent(a.slug) + '#answers">' +
+        '<p class="meta">' + esc(a.category || 'Answers') + '</p>' +
+        '<h3>' + esc(a.title) + '</h3>' +
+        (a.standfirst ? '<p class="standfirst">' + esc(a.standfirst) + '</p>' : '') +
+        '<p class="byline">Mustjab Qasim Kang, Murabbi Silsila, Vaughan' +
+        (a.date ? ' &middot; ' + esc(a.date) : '') + ' &middot; ' + readMins(a) + ' min read</p>' +
+        '<p class="read">Read answer &rarr;</p></a>';
+    }).join('');
+  }
+  function showArticle(a) {
+    answersSection.style.display = 'none';
+    document.getElementById('ask').style.display = 'none';
+    articleView.style.display = 'block';
+    document.title = a.title + ' — Mustjab Qasim Kang';
+    articleContent.innerHTML =
+      '<div class="article-head">' +
+        '<p class="meta">' + esc(a.category || 'Answers') + '</p>' +
+        '<h2>' + esc(a.title) + '</h2>' +
+        (a.standfirst ? '<p class="standfirst">' + esc(a.standfirst) + '</p>' : '') +
+        '<p class="byline">Mustjab Qasim Kang, Murabbi Silsila, Vaughan</p>' +
+        '<p class="dateline">' + esc(a.date || '') + (a.date ? ' &middot; ' : '') + readMins(a) + ' min read</p>' +
+      '</div>' +
+      (a.question ? '<div class="question-box"><p class="q-label">Question Asked Anonymously</p><p class="q-text">&ldquo;' + esc(a.question) + '&rdquo;</p></div>' : '') +
+      synopsisHtml(a.synopsis) +
+      '<div class="article-body">' + bodyHtml(a.answer) + '</div>' +
+      furtherHtml(a.further) +
+      '<button class="share-btn" id="share-answer" type="button">Share This Answer</button>';
+    var btn = document.getElementById('share-answer');
+    btn.addEventListener('click', function () {
+      var url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: a.title, text: a.title + ' — Mustjab Qasim Kang', url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { btn.textContent = 'Link Copied'; });
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+  function showList() {
+    articleView.style.display = 'none';
+    answersSection.style.display = '';
+    document.getElementById('ask').style.display = '';
+    document.title = 'Ask & Answers — Mustjab Qasim Kang';
+  }
+  function route() {
+    var slug = new URLSearchParams(location.search).get('answer');
+    if (slug) {
+      var found = articles.filter(function (a) { return a.slug === slug; })[0];
+      if (found) { showArticle(found); return; }
+    }
+    showList();
+  }
+  document.getElementById('article-back').addEventListener('click', function (e) {
+    e.preventDefault();
+    history.pushState({}, '', location.pathname + '#answers');
+    showList();
+    answersSection.scrollIntoView({ block: 'start' });
+  });
+  window.addEventListener('popstate', route);
+  if (searchEl) searchEl.addEventListener('input', function () { renderList(searchEl.value); });
+
+  var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Published';
+  fetch(url).then(function (r) { return r.text(); }).then(function (text) {
+    var json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    var rows = (json.table && json.table.rows) || [];
+    articles = rows.map(function (row) {
+      var c = (row.c || []).map(function (cell) { return cell && cell.v != null ? String(cell.v) : ''; });
+      return {
+        publish: c[0], date: c[1], category: c[2], title: c[3], question: c[4],
+        standfirst: c[5], synopsis: c[6], answer: c[7], further: c[8],
+        slug: slugify(c[3])
+      };
+    }).filter(function (a) {
+      return /^y(es)?$/i.test((a.publish || '').trim()) && a.title && a.answer;
+    }).reverse();
+    renderList('');
+    route();
+  }).catch(function () {
+    listEl.innerHTML = '<p class="empty"><strong>Answers could not be loaded</strong>Please refresh the page, or message me on WhatsApp.</p>';
+    if (searchEl) searchEl.style.display = 'none';
   });
 })();
 </script>
