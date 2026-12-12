@@ -141,6 +141,10 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
 .article-body blockquote{background:#fbf7ec;padding:20px 22px;margin:28px 0}
 .back-top{display:block;text-align:center;margin:34px 0 0;color:#8a6420;font-weight:700;text-decoration:none;position:relative;z-index:1}
 @media (max-width:560px){.article-body{font-size:var(--article-size,1.05rem);line-height:1.8}}
+
+.article-body h3{scroll-margin-top:28px}
+.article-body h3.section-flash{background:#f3e8cf;transition:background 1.2s ease}
+.contents a{cursor:pointer}
 </style>
 </head>
 <body>
@@ -280,7 +284,7 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
       .map(function (l) { return l.trim().slice(3).replace(/^\d+\.\s*/, ''); });
     if (heads.length < 2) return '';
     return '<nav class="contents" aria-label="In this answer"><h3>In This Answer</h3><ol>' +
-      heads.map(function (h, i) { return '<li><a href="#section-' + (i + 1) + '">' + inline(h) + '</a></li>'; }).join('') +
+      heads.map(function (h, i) { return '<li><a href="#section-' + (i + 1) + '" data-section="section-' + (i + 1) + '">' + inline(h) + '</a></li>'; }).join('') +
       '</ol></nav>';
   }
   function furtherHtml(text) {
@@ -355,7 +359,31 @@ footer{margin-top:28px;text-align:center;color:#666;font-size:.85rem;letter-spac
     document.getElementById('text-bigger').addEventListener('click', function () { size = Math.min(1.35, size + 0.07); setSize(); });
     document.getElementById('text-smaller').addEventListener('click', function () { size = Math.max(0.95, size - 0.07); setSize(); });
     document.getElementById('back-top').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    window.scrollTo(0, 0);
+    function goToSection(id, smooth) {
+      var target = document.getElementById(id);
+      if (!target) return false;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 24;
+      window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+      target.classList.add('section-flash');
+      setTimeout(function () { target.classList.remove('section-flash'); }, 1600);
+      return true;
+    }
+    var contentsLinks = articleContent.querySelectorAll('.contents a[data-section]');
+    for (var i = 0; i < contentsLinks.length; i++) {
+      contentsLinks[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = this.getAttribute('data-section');
+        if (goToSection(id, true)) {
+          history.replaceState({}, '', location.pathname + location.search + '#' + id);
+        }
+      });
+    }
+    var hashId = (location.hash || '').replace('#', '');
+    if (/^section-\d+$/.test(hashId)) {
+      setTimeout(function () { goToSection(hashId, false); }, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
   function showList() {
     articleView.style.display = 'none';
