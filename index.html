@@ -432,15 +432,8 @@
   /* ==============================================================
      PAGE 1: HERO WITH 3-TIER CONCENTRIC DIE-CUT RINGS
      ============================================================== */
-  .hero-page .inner-frame { padding: 22px 26px 68px; }
+  .hero-page .inner-frame { padding: 26px 26px 68px; }
   .hero-page .page-content { text-align: center; }
-  .mark {
-    width: 44px;
-    height: 26px;
-    margin: 0 auto 12px;
-    display: block;
-    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
-  }
   .portrait-cutout-stage {
     position: relative;
     width: min(194px, 50vw);
@@ -1179,7 +1172,7 @@
   .paper-cloud {
     position: absolute;
     filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.72));
-    opacity: 0.85;
+    opacity: 0.55;
   }
   .cloud-a {
     top: 28px;
@@ -1238,51 +1231,52 @@
   }
   .paper-sun {
     position: absolute;
-    top: -36px;
-    right: -36px;
-    width: 170px;
-    height: 170px;
-    opacity: 0.68;
+    top: -42px;
+    right: -42px;
+    width: 152px;
+    height: 152px;
+    opacity: 0.42;
     filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
     animation: slow-orbit 38s linear infinite;
   }
   .paper-moon {
     position: absolute;
-    top: 26px;
-    right: 26px;
-    width: 54px;
-    height: 54px;
-    opacity: 0.82;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
+    top: 22px;
+    right: 24px;
+    width: 34px;
+    height: 34px;
+    opacity: 0.48;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
   }
   .paper-star {
     position: absolute;
-    width: var(--sz, 9px);
-    height: var(--sz, 9px);
+    width: var(--sz, 7px);
+    height: var(--sz, 7px);
     top: var(--y, 20%);
     left: var(--x, 20%);
-    opacity: 0.25;
-    animation: star-twinkle var(--dur, 3.6s) ease-in-out infinite alternate;
+    opacity: 0.16;
+    animation: star-twinkle var(--dur, 4.2s) ease-in-out infinite alternate;
     animation-delay: var(--del, 0s);
   }
   @keyframes star-twinkle {
-    from { opacity: 0.2; transform: scale(0.85); }
-    to { opacity: 0.85; transform: scale(1.12); }
+    from { opacity: 0.14; transform: scale(0.85); }
+    to { opacity: 0.52; transform: scale(1.06); }
   }
   .weather-badge {
-    position: absolute;
-    top: 18px;
-    left: 20px;
+    position: relative;
     z-index: 6;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 4px 10px;
-    background: rgba(16, 17, 20, 0.78);
-    border: 1px solid rgba(212, 175, 55, 0.42);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.48);
+    margin: 0 auto 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 17, 20, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.36);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
     color: var(--gold-light);
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1326,10 +1320,17 @@
            PAGE 0: HERO CARD (DARK COTTON PAPER)
            ====================================================== -->
       <section class="card-page paper-dark hero-page is-active cut-waiting" id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-page-index="0" data-theme="dark" data-weather="" aria-label="Mustjab Qasim Kang">
-        <div class="weather-badge" id="weather-badge" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span id="weather-badge-text">Vaughan</span>
-        </div>
+        <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gold-foil-svg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8a6420"/>
+              <stop offset=".35" stop-color="#e8c766"/>
+              <stop offset=".55" stop-color="#fff0b3"/>
+              <stop offset=".8" stop-color="#c9a227"/>
+              <stop offset="1" stop-color="#f6dd8f"/>
+            </linearGradient>
+          </defs>
+        </svg>
         <div class="weather-stage" aria-hidden="true">
           <div class="weather-layer weather-cloudy">
             <svg class="paper-cloud cloud-a" viewBox="0 0 220 96" fill="none">
@@ -1356,19 +1357,10 @@
         </div>
         <div class="inner-frame">
           <div class="page-content">
-            <svg class="mark cut-piece" data-cut="drop" style="--d:0.06s" viewBox="0 0 64 38" fill="none" stroke="url(#gold-foil-svg)" stroke-width="1.6" aria-hidden="true">
-              <defs>
-                <linearGradient id="gold-foil-svg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#8a6420"/>
-                  <stop offset=".35" stop-color="#e8c766"/>
-                  <stop offset=".55" stop-color="#fff0b3"/>
-                  <stop offset=".8" stop-color="#c9a227"/>
-                  <stop offset="1" stop-color="#f6dd8f"/>
-                </linearGradient>
-              </defs>
-              <rect x="8" y="8" width="22" height="22" transform="rotate(45 19 19)"/>
-              <rect x="34" y="8" width="22" height="22" transform="rotate(45 45 19)"/>
-            </svg>
+            <div class="weather-badge" id="weather-badge" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span id="weather-badge-text">Vaughan</span>
+            </div>
 
             <div class="portrait-cutout-stage">
               <div class="cutout-ring ring-outer cut-piece" data-cut="ring-out" style="--d:0.16s" aria-hidden="true"></div>
@@ -1835,14 +1827,14 @@
       }
     }
     if (!reduceMotion && nightLayer) {
-      var starCoords = [[12,14],[24,22],[34,10],[72,18],[84,30],[16,38],[64,12],[46,16],[88,16]];
+      var starCoords = [[9,11],[18,22],[11,32],[80,24],[89,33],[74,11],[22,10]];
       for (var st = 0; st < starCoords.length; st++) {
         var star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         star.setAttribute('viewBox', '0 0 20 20');
         star.setAttribute('class', 'paper-star');
         star.style.setProperty('--x', starCoords[st][0] + '%');
         star.style.setProperty('--y', starCoords[st][1] + '%');
-        star.style.setProperty('--sz', (7 + (st % 3) * 3) + 'px');
+        star.style.setProperty('--sz', (5 + (st % 3) * 1.5) + 'px');
         star.style.setProperty('--dur', (2.4 + (st % 4) * 0.7) + 's');
         star.style.setProperty('--del', (st * 0.35) + 's');
         star.innerHTML = '<polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#f3d78a"/>';
