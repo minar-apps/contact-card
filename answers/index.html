@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#141517">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com; base-uri 'self'; form-action https://docs.google.com;">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://minar-apps.github.io/contact-card/answers/">
+<title>Ask &amp; Answers — Mustjab Qasim Kang</title>
+<meta name="description" content="Answers to Islamic questions asked anonymously, answered by Mustjab Qasim Kang, Murabbi Silsila, Vaughan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask &amp; Answers — Mustjab Qasim Kang">
+<meta property="og:description" content="Ask an Islamic question anonymously or browse published answers by Mustjab Qasim Kang, Murabbi Silsila, Vaughan.">
+<meta property="og:url" content="https://minar-apps.github.io/contact-card/answers/">
+<meta property="og:image" content="https://minar-apps.github.io/contact-card/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --obsidian: #141517;
+    --ivory-card: #fcfaf4;
+    --ink: #1b1a17;
+    --ink-muted: #524e45;
+    --gold: #d4af37;
+    --gold-light: #f3d78a;
+    --gold-champagne: #e8c766;
+    --gold-deep: #85611f;
+    --foil: linear-gradient(108deg, #8a6420 0%, #c9a227 22%, #fff2bd 46%, #e8c766 60%, #9f7728 80%, #f5dc8e 100%);
+    --foil-soft: linear-gradient(90deg, rgba(138, 100, 32, 0.14), rgba(212, 175, 55, 0.65) 35%, rgba(255, 240, 179, 0.92) 50%, rgba(212, 175, 55, 0.65) 65%, rgba(138, 100, 32, 0.14));
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --scroll-p: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--obsidian);
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.62;
+    overflow-x: hidden;
+    background: transparent;
+  }
+
+  /* ---- Scroll / Reading progress gold bar ---- */
+  #read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--foil);
+    z-index: 90;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+    pointer-events: none;
+  }
+
+  /* ---- Ambient parallax diagonal canvas backdrop ---- */
+  .ambient-backdrop {
+    position: fixed;
+    inset: -12%;
+    z-index: -2;
+    background:
+      linear-gradient(
+        calc(126deg + (var(--scroll-p) * 14deg)),
+        #131416 0%,
+        #222428 calc(49.85% - (var(--scroll-p) * 14%)),
+        #e8c766 calc(49.85% - (var(--scroll-p) * 14%)),
+        #c9a227 calc(50.1% - (var(--scroll-p) * 14%)),
+        #ede8dc calc(50.1% - (var(--scroll-p) * 14%)),
+        #f8f5ee 100%
+      );
+    will-change: background;
+    pointer-events: none;
+  }
+  .ambient-grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.22;
+    background-image: radial-gradient(rgba(138, 100, 32, 0.16) 0.6px, transparent 0.6px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 30px 16px 136px;
+  }
+
+  /* ---- Scroll reveals ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.988);
+    transition: opacity 0.8s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .foil-text {
+    background: var(--foil);
+    background-size: 220% auto;
+    background-position: 0% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gold-sheen 8s ease-in-out infinite alternate;
+  }
+  @keyframes gold-sheen {
+    from { background-position: 0% center; }
+    to { background-position: 100% center; }
+  }
+
+  /* ---- Hero Panel (Nano Banana dark cotton paper) ---- */
+  .panel {
+    position: relative;
+    background-color: #161719;
+    background-image:
+      linear-gradient(170deg, rgba(16, 17, 19, 0.55) 0%, rgba(18, 19, 21, 0.68) 100%),
+      url("../assets/dark_paper.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #f6f1e6;
+    padding: 46px 32px 42px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.24);
+    overflow: hidden;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .panel-inner { position: relative; z-index: 3; }
+  .back-card-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(20, 21, 23, 0.65);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .back-card-pill:hover {
+    background: rgba(212, 175, 55, 0.16);
+    transform: translateY(-1px);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-champagne);
+    font-weight: 600;
+  }
+  .panel h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 7vw, 2.75rem);
+    line-height: 1.1;
+  }
+  .rule {
+    width: 52px;
+    height: 1px;
+    background: var(--foil);
+    margin: 18px auto;
+  }
+  .panel p {
+    margin: 0 auto;
+    max-width: 480px;
+    color: #eae4d8;
+    font-size: 0.97rem;
+  }
+
+  /* ---- Warm Ivory Cotton Paper Sheets ---- */
+  .sheet {
+    position: relative;
+    margin-top: 24px;
+    padding: 40px 32px 36px;
+    background-color: var(--ivory-card);
+    background-image:
+      linear-gradient(180deg, rgba(252, 250, 244, 0.78) 0%, rgba(250, 247, 239, 0.82) 100%),
+      url("../assets/ivory_paper.jpg");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(138, 100, 32, 0.24);
+    box-shadow: 0 24px 52px rgba(18, 16, 12, 0.18), 0 4px 14px rgba(18, 16, 12, 0.08);
+    scroll-margin-top: 24px;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .sheet-inner { position: relative; z-index: 2; }
+
+  .sheet .kicker-dark {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+  .sheet h2.section-title {
+    margin: 0 0 6px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.85rem, 6vw, 2.2rem);
+    line-height: 1.15;
+    color: #141310;
+  }
+  .sheet h2.section-title::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1px;
+    background: var(--foil);
+    margin: 14px 0 20px;
+  }
+
+  /* ---- Ask Form ---- */
+  .ask-form label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+  .ask-form label .opt {
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #6f695d;
+    font-weight: 600;
+  }
+  .ask-form label .req-highlight {
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #9e2a20;
+    font-weight: 700;
+  }
+  .ask-form textarea,
+  .ask-form input[type="text"],
+  .search {
+    width: 100%;
+    padding: 13px 14px;
+    font: inherit;
+    font-size: 0.98rem;
+    color: #141310;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(138, 100, 32, 0.45);
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ask-form textarea { min-height: 148px; resize: vertical; line-height: 1.55; }
+  .ask-form textarea:focus,
+  .ask-form input[type="text"]:focus,
+  .search:focus {
+    outline: none;
+    border-color: var(--gold-deep);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  }
+  .ask-form input.needs-input {
+    border-color: #b3261e;
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.14);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { margin: 0; letter-spacing: 0.02em; text-transform: none; font-size: 0.88rem; font-weight: 600; color: #222; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid rgba(138, 100, 32, 0.45);
+    background: rgba(255, 255, 255, 0.82);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .chips input:checked + span {
+    background: #17181a;
+    color: var(--gold-light);
+    border-color: var(--gold);
+  }
+  .choices { display: grid; gap: 8px; }
+  .choices label { margin: 0; letter-spacing: 0.02em; text-transform: none; font-size: 0.94rem; font-weight: 600; color: #222; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices span {
+    display: block;
+    padding: 13px 15px;
+    border: 1px solid rgba(138, 100, 32, 0.45);
+    background: rgba(255, 255, 255, 0.82);
+    cursor: pointer;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+  }
+  .choices input:checked + span {
+    background: #17181a;
+    color: #fff;
+    border-color: #17181a;
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .submit-btn, .share-btn {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px 16px;
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    background: #17181a;
+    border: 1px solid transparent;
+    border-image: var(--foil) 1;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-luxury), box-shadow 0.2s;
+  }
+  .submit-btn:hover, .share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  }
+  .submit-btn[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+  .form-note { margin: 14px 0 0; text-align: center; color: #5b554a; font-size: 0.88rem; }
+  .word-count { margin: 6px 0 0; text-align: right; color: #6f695d; font-size: 0.84rem; font-weight: 600; }
+  .word-count.over { color: #b3261e; }
+  .form-thanks { display: none; text-align: center; padding: 34px 10px 22px; }
+  .form-thanks strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.95rem; font-weight: 600; color: #141310; margin-bottom: 8px; }
+  .form-thanks p { margin: 0 auto; max-width: 420px; color: #333; }
+  .form-error { display: none; margin: 16px 0 0; padding: 13px 15px; border: 1px solid #b3261e; color: #7a1a14; background: #fdf3f2; font-size: 0.93rem; }
+
+  /* ---- Answers List & Editorial Reader ---- */
+  .empty, .loading { margin: 26px 0 6px; text-align: center; color: #524d43; }
+  .empty strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; color: #141310; margin-bottom: 6px; }
+
+  .article-card {
+    display: block;
+    padding: 24px 0;
+    border-top: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.22s var(--ease-luxury);
+  }
+  .article-card:first-of-type { border-top: 0; }
+  .article-card:hover { transform: translateX(4px); }
+  .article-card .meta { margin: 0 0 6px; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; }
+  .article-card h3 { margin: 0 0 8px; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.65rem; line-height: 1.2; color: #141310; }
+  .article-card .standfirst { margin: 0 0 10px; color: #36322b; font-size: 0.97rem; }
+  .article-card .byline { margin: 0; color: #666055; font-size: 0.84rem; }
+  .article-card .read { margin: 10px 0 0; color: var(--gold-deep); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.04em; }
+
+  #article-view { display: none; }
+  .back-link { display: inline-block; margin: 0 0 22px; color: var(--gold-deep); font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+  .article-head { text-align: center; }
+  .article-head .meta { margin: 0 0 12px; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; }
+  .article-head h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 6vw, 2.35rem); line-height: 1.15; color: #141310; }
+  .article-head .standfirst { margin: 16px auto 0; max-width: 520px; color: #36322b; font-size: 1.02rem; font-style: italic; }
+  .article-head .byline { margin: 18px 0 0; color: #141310; font-weight: 700; }
+  .article-head .dateline { margin: 4px 0 0; color: #666055; font-size: 0.88rem; }
+
+  .question-box { margin: 28px 0; padding: 20px 22px; background: rgba(235, 226, 204, 0.55); border-left: 3px solid var(--gold); }
+  .question-box p { margin: 0; }
+  .question-box .q-label { margin: 0 0 6px; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; }
+  .question-box .q-text { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.38rem; line-height: 1.3; color: #141310; }
+
+  .synopsis { margin: 0 0 30px; padding: 26px 26px 14px; border: 1px solid rgba(194, 160, 92, 0.68); background: rgba(251, 247, 236, 0.86); }
+  .synopsis h3 { margin: 0 0 4px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; color: #141310; }
+  .synopsis .short-intro { margin: 0 0 16px; color: #666055; font-size: 0.9rem; font-style: italic; }
+  .synopsis ul { margin: 0; padding-left: 20px; }
+  .synopsis li { margin-bottom: 14px; color: #222; font-size: 0.96rem; line-height: 1.65; }
+  .synopsis li::marker { color: var(--gold-deep); font-weight: 700; }
+
+  .contents { margin: 0 0 8px; padding: 22px 26px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(194, 160, 92, 0.45); }
+  .contents h3 { margin: 0 0 12px; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); }
+  .contents ol { margin: 0; padding-left: 22px; }
+  .contents li { margin: 0 0 9px; line-height: 1.45; }
+  .contents li::marker { color: var(--gold-deep); font-weight: 700; }
+  .contents a { color: #141310; text-decoration: none; cursor: pointer; }
+  .contents a:hover { color: var(--gold-deep); text-decoration: underline; }
+
+  .section-label { margin: 38px 0 6px; text-align: center; }
+  .section-label h3 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.9rem; color: #141310; }
+  .section-label p { margin: 8px auto 0; max-width: 440px; color: #666055; font-size: 0.92rem; font-style: italic; }
+  .section-label::after { content: ""; display: block; width: 44px; height: 1px; background: var(--foil); margin: 18px auto 24px; }
+
+  .text-size { display: flex; justify-content: center; gap: 8px; margin: 0 0 26px; }
+  .text-size button { font: inherit; font-weight: 700; color: var(--gold-deep); background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(138, 100, 32, 0.5); padding: 8px 16px; cursor: pointer; }
+  .text-size button:hover, .text-size button:active { background: #17181a; color: var(--gold-light); }
+
+  .article-body { font-family: Georgia, "Times New Roman", serif; font-size: var(--article-size, 1.08rem); line-height: 1.85; color: #1a1916; text-align: justify; hyphens: auto; }
+  .article-body p { margin: 0 0 20px; }
+  .article-body h3 { margin: 42px 0 14px; padding-top: 24px; border-top: 1px solid rgba(194, 160, 92, 0.4); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.6rem; line-height: 1.25; text-align: left; color: #141310; scroll-margin-top: 28px; }
+  .article-body h3.section-flash { background: #f3e8cf; transition: background 1.2s ease; }
+  .article-body blockquote { margin: 26px 0; padding: 20px 22px; background: rgba(251, 247, 236, 0.88); border-left: 3px solid var(--gold); font-style: italic; color: #222; text-align: left; }
+  .article-body blockquote p { margin: 0; }
+
+  .further { margin-top: 36px; padding-top: 24px; border-top: 1px solid transparent; border-image: var(--foil-soft) 1; }
+  .further h3 { margin: 0 0 12px; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); }
+  .further ul { margin: 0; padding-left: 20px; }
+  .further li { margin: 0 0 10px; }
+  .further a { color: #141310; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .back-top { display: block; text-align: center; margin: 30px 0 0; color: var(--gold-deep); font-weight: 700; text-decoration: none; }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    color: #5b564b;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* ---- Floating Bottom Bar ---- */
+  .floating-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 60;
+    width: min(500px, calc(100vw - 24px));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(18, 19, 22, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.44);
+  }
+  .floating-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 60px;
+    padding: 8px 4px;
+    border-left: 1px solid rgba(212, 175, 55, 0.24);
+    color: #f6f2e8;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .floating-bar a:first-child { border-left: 0; }
+  .floating-bar svg { width: 20px; height: 20px; color: var(--gold-light); }
+  .floating-bar a:hover, .floating-bar a:active { background: rgba(212, 175, 55, 0.16); color: var(--gold-light); }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 18px 12px 124px; }
+    .panel, .sheet { padding-left: 20px; padding-right: 20px; }
+    .two-col { grid-template-columns: 1fr; }
+    .article-body { font-size: var(--article-size, 1.04rem); text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .foil-text { animation: none; }
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  fieldset.field-group { border: 0; margin: 0; padding: 0; }
+  fieldset.field-group legend {
+    display: block; font-size: 0.86rem; font-weight: 700; color: var(--ink);
+    margin: 18px 0 8px; padding: 0;
+  }
+  .ask-another-btn {
+    margin-top: 14px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(138, 100, 32, 0.55);
+    background: transparent; color: var(--ink); font: inherit; font-size: 0.85rem;
+    font-weight: 700; cursor: pointer;
+  }
+  .ask-another-btn:hover { background: rgba(212, 175, 55, 0.14); }
+
+  /* Images are view-only: no long-press save, drag or selection */
+  img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+</style>
+</head>
+<body>
+<div id="read-progress" aria-hidden="true"></div>
+<div class="ambient-backdrop" aria-hidden="true"></div>
+<div class="ambient-grain" aria-hidden="true"></div>
+
+<main class="wrap">
+  <section class="panel reveal in-view">
+    <div class="panel-inner">
+      <a class="back-card-pill" href="../">&larr; Contact Card</a>
+      <p class="kicker">Mustjab Qasim Kang &middot; Murabbi Silsila, Vaughan</p>
+      <h1 class="foil-text">Ask &amp; Answers</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Ask an Islamic question below &mdash; with your name, or completely anonymously. Answers to anonymous questions are posted on this page, without any names, so everyone can benefit.</p>
+    </div>
+  </section>
+
+  <section class="sheet reveal" id="ask" aria-label="Ask an Islamic question">
+    <div class="sheet-inner">
+      <p class="kicker-dark">Questions Welcome</p>
+      <h2 class="section-title">Ask an Islamic Question</h2>
+
+      <form class="ask-form" id="ask-form" novalidate>
+        <label for="q-question">Your question</label>
+        <textarea id="q-question" name="entry.1121432961" placeholder="Write your question in your own words (up to 150 words). There are no silly questions&hellip;" required aria-describedby="q-count"></textarea>
+        <p class="word-count" id="q-count">0 / 150 words</p>
+
+        <fieldset class="field-group">
+        <legend>What is your question about? <span class="opt">(optional)</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="entry.566077508" value="Holy Qur'an"><span>Holy Qur&rsquo;an</span></label>
+          <label><input type="radio" name="entry.566077508" value="Hadith"><span>Hadith</span></label>
+          <label><input type="radio" name="entry.566077508" value="Prayer and worship"><span>Prayer &amp; worship</span></label>
+          <label><input type="radio" name="entry.566077508" value="Beliefs / Ahmadiyyat"><span>Beliefs / Ahmadiyyat</span></label>
+          <label><input type="radio" name="entry.566077508" value="Family and daily life"><span>Family &amp; daily life</span></label>
+          <label><input type="radio" name="entry.566077508" value="Other"><span>Other</span></label>
+        </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+        <legend>How would you like to receive the answer?</legend>
+        <div class="choices">
+          <label><input type="radio" name="entry.1510328661" value="Post the answer anonymously on the Answers page" checked><span>Post the answer anonymously on this page</span></label>
+          <label><input type="radio" name="entry.1510328661" value="Reply to me privately (I will leave my contact details below)"><span>Reply to me privately</span></label>
+          <label><input type="radio" name="entry.1510328661" value="Either is fine"><span>Either is fine</span></label>
+        </div>
+        </fieldset>
+
+        <div class="two-col">
+          <div>
+            <label for="q-name">Your name <span class="opt">(optional)</span></label>
+            <input type="text" id="q-name" name="entry.1333936995" placeholder="Leave blank to stay anonymous" autocomplete="name">
+          </div>
+          <div>
+            <label for="q-contact" id="q-contact-label">Contact for a private reply <span class="opt">(optional)</span></label>
+            <input type="text" id="q-contact" name="entry.1221238160" placeholder="WhatsApp number or email">
+          </div>
+        </div>
+
+        <button class="submit-btn" type="submit" id="q-submit">Send Question</button>
+        <p class="form-error" id="q-error" role="alert"></p>
+        <p class="form-note">No sign-in needed. Your email is not collected.</p>
+      </form>
+      <div class="form-thanks" id="q-thanks" role="status">
+        <strong>Jazakumullah for asking</strong>
+        <p>Your question has been received. If you chose an anonymous answer, please check back on this page, Insha&rsquo;Allah.</p>
+        <button type="button" class="ask-another-btn" id="q-reset">Ask Another Question</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet reveal" id="answers" aria-label="Questions and answers">
+    <div class="sheet-inner">
+      <p class="kicker-dark">Answered Questions</p>
+      <h2 class="section-title">Answers</h2>
+      <input class="search" id="qa-search" type="search" placeholder="Search questions and answers&hellip;" aria-label="Search questions and answers">
+      <div id="qa-list"><p class="loading">Loading answers&hellip;</p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="article-view" aria-label="Answer article">
+    <div class="sheet-inner">
+      <a class="back-link" href="#answers" id="article-back">&larr; All Answers</a>
+      <div id="article-content"></div>
+    </div>
+  </section>
+
+  <footer>Mustjab Qasim Kang &middot; Murabbi Silsila, Vaughan</footer>
+</main>
+
+<nav class="floating-bar" aria-label="Quick navigation">
+  <a href="../" aria-label="Back to my contact card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Card
+  </a>
+  <a href="#ask" aria-label="Ask an Islamic question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Ask
+  </a>
+  <a href="#answers" aria-label="Browse published answers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    Answers
+  </a>
+  <a href="https://wa.me/14163715792" target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<script src="../assets/config.js"></script>
+<script>
+(function () {
+  var CFG = window.CONTACT_CARD_CONFIG;
+  var SHEET_ID = CFG.SHEET_ID;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var listEl = document.getElementById('qa-list');
+  var searchEl = document.getElementById('qa-search');
+  var answersSection = document.getElementById('answers');
+  var articleView = document.getElementById('article-view');
+  var articleContent = document.getElementById('article-content');
+  var articles = [];
+
+  var esc = CFG.escHtml;
+  var slugify = CFG.slugify;
+  function inline(t) {
+    return esc(t)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { if (document.execCommand('copy') && onDone) onDone(); } catch (e) {}
+    ta.remove();
+  }
+  function readMins(a) {
+    var words = ((a.answer || '') + ' ' + (a.synopsis || '')).split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  }
+  function bodyHtml(text) {
+    var blocks = String(text || '').split(/\n\s*\n/);
+    var sectionNo = 0;
+    return blocks.map(function (b) {
+      b = b.trim();
+      if (!b) return '';
+      if (b.indexOf('## ') === 0) { sectionNo++; return '<h3 id="section-' + sectionNo + '">' + inline(b.slice(3).trim()) + '</h3>'; }
+      if (b.indexOf('> ') === 0) return '<blockquote><p>' + inline(b.replace(/^>\s?/gm, '')) + '</p></blockquote>';
+      return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
+    }).join('');
+  }
+  function synopsisHtml(text) {
+    var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    return '<div class="synopsis"><h3>The Short Answer</h3><p class="short-intro">The essentials, in brief.</p><ul>' +
+      lines.map(function (l) { return '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>'; }).join('') +
+      '</ul></div>';
+  }
+  function contentsHtml(text) {
+    var heads = String(text || '').split(/\n/).filter(function (l) { return l.trim().indexOf('## ') === 0; })
+      .map(function (l) { return l.trim().slice(3).replace(/^\d+\.\s*/, ''); });
+    if (heads.length < 2) return '';
+    return '<nav class="contents" aria-label="In this answer"><h3>In This Answer</h3><ol>' +
+      heads.map(function (h, i) { return '<li><a href="#section-' + (i + 1) + '" data-section="section-' + (i + 1) + '">' + inline(h) + '</a></li>'; }).join('') +
+      '</ol></nav>';
+  }
+  function furtherHtml(text) {
+    var lines = String(text || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    var items = lines.map(function (l) {
+      var parts = l.split('|');
+      if (parts.length >= 2 && /^https?:\/\//.test(parts[1].trim())) {
+        return '<li><a href="' + esc(parts[1].trim()) + '" target="_blank" rel="noopener noreferrer">' + inline(parts[0].trim()) + '</a></li>';
+      }
+      return '<li>' + inline(l) + '</li>';
+    }).join('');
+    return '<div class="further"><h3>Further Reading</h3><ul>' + items + '</ul></div>';
+  }
+  function renderList(filter) {
+    var q = (filter || '').trim().toLowerCase();
+    var shown = articles.filter(function (a) {
+      return !q || (a.title + ' ' + a.question + ' ' + a.category + ' ' + a.answer).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!articles.length) {
+      listEl.innerHTML = '<p class="empty"><strong>No answers posted yet</strong>Ask a question and check back here for the answer, Insha&rsquo;Allah.</p>';
+      if (searchEl) searchEl.style.display = 'none';
+      return;
+    }
+    if (!shown.length) {
+      listEl.innerHTML = '<p class="empty"><strong>No answers found</strong>Try a different search.</p>';
+      return;
+    }
+    listEl.innerHTML = shown.map(function (a) {
+      return '<a class="article-card" data-slug="' + esc(a.slug) + '" href="?answer=' + encodeURIComponent(a.slug) + '#answers">' +
+        '<p class="meta">' + esc(a.category || 'Answers') + '</p>' +
+        '<h3>' + esc(a.title) + '</h3>' +
+        (a.standfirst ? '<p class="standfirst">' + esc(a.standfirst) + '</p>' : '') +
+        '<p class="byline">Mustjab Qasim Kang, Murabbi Silsila, Vaughan' +
+        (a.date ? ' &middot; ' + esc(a.date) : '') + ' &middot; ' + readMins(a) + ' min read</p>' +
+        '<p class="read">Read answer &rarr;</p></a>';
+    }).join('');
+  }
+  function showArticle(a) {
+    answersSection.style.display = 'none';
+    document.getElementById('ask').style.display = 'none';
+    articleView.style.display = 'block';
+    document.title = a.title + ' — Mustjab Qasim Kang';
+    articleContent.innerHTML =
+      '<div class="article-head">' +
+        '<p class="meta">' + esc(a.category || 'Answers') + '</p>' +
+        '<h2>' + esc(a.title) + '</h2>' +
+        (a.standfirst ? '<p class="standfirst">' + esc(a.standfirst) + '</p>' : '') +
+        '<p class="byline">Mustjab Qasim Kang, Murabbi Silsila, Vaughan</p>' +
+        '<p class="dateline">' + esc(a.date || '') + (a.date ? ' &middot; ' : '') + readMins(a) + ' min read</p>' +
+      '</div>' +
+      (a.question ? '<div class="question-box"><p class="q-label">Question Asked Anonymously</p><p class="q-text">&ldquo;' + esc(a.question) + '&rdquo;</p></div>' : '') +
+      synopsisHtml(a.synopsis) +
+      contentsHtml(a.answer) +
+      '<div class="section-label"><h3>The Detailed Answer</h3><p>Read as much or as little as you like &mdash; each section stands on its own.</p></div>' +
+      '<div class="text-size" aria-label="Text size"><button type="button" id="text-smaller" aria-label="Decrease text size">A&minus;</button><button type="button" id="text-bigger" aria-label="Increase text size">A+</button></div>' +
+      '<div class="article-body">' + bodyHtml(a.answer) + '</div>' +
+      furtherHtml(a.further) +
+      '<a class="back-top" href="#" id="back-top">Back to top &uarr;</a>' +
+      '<button class="share-btn" id="share-answer" type="button">Share This Answer</button>';
+
+    var btn = document.getElementById('share-answer');
+    var resetLabelTimer = null;
+    function markCopied() {
+      btn.textContent = 'Link Copied';
+      clearTimeout(resetLabelTimer);
+      resetLabelTimer = setTimeout(function () { btn.textContent = 'Share This Answer'; }, 2500);
+    }
+    function copyLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markCopied).catch(function () { fallbackCopy(url, markCopied); });
+      } else {
+        fallbackCopy(url, markCopied);
+      }
+    }
+    btn.addEventListener('click', function () {
+      var url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: a.title, text: a.title + ' — Mustjab Qasim Kang', url: url }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') copyLink(url);
+        });
+      } else {
+        copyLink(url);
+      }
+    });
+    var size = 1.08;
+    function setSize() { articleContent.style.setProperty('--article-size', size.toFixed(2) + 'rem'); }
+    document.getElementById('text-bigger').addEventListener('click', function () { size = Math.min(1.35, size + 0.07); setSize(); });
+    document.getElementById('text-smaller').addEventListener('click', function () { size = Math.max(0.95, size - 0.07); setSize(); });
+    document.getElementById('back-top').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    function goToSection(id, smooth) {
+      var target = document.getElementById(id);
+      if (!target) return false;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 24;
+      window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+      target.classList.add('section-flash');
+      setTimeout(function () { target.classList.remove('section-flash'); }, 1600);
+      return true;
+    }
+    var contentsLinks = articleContent.querySelectorAll('.contents a[data-section]');
+    for (var i = 0; i < contentsLinks.length; i++) {
+      contentsLinks[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = this.getAttribute('data-section');
+        if (goToSection(id, true)) {
+          history.replaceState({}, '', location.pathname + location.search + '#' + id);
+        }
+      });
+    }
+    var hashId = (location.hash || '').replace('#', '');
+    if (/^section-\d+$/.test(hashId)) {
+      setTimeout(function () { goToSection(hashId, false); }, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  function showList() {
+    articleView.style.display = 'none';
+    answersSection.style.display = '';
+    document.getElementById('ask').style.display = '';
+    document.title = 'Ask & Answers — Mustjab Qasim Kang';
+  }
+  function route() {
+    var slug = new URLSearchParams(location.search).get('answer');
+    if (slug) {
+      var found = articles.filter(function (a) { return a.slug === slug; })[0];
+      if (found) { showArticle(found); return; }
+    }
+    showList();
+  }
+  document.getElementById('article-back').addEventListener('click', function (e) {
+    e.preventDefault();
+    history.pushState({}, '', location.pathname + '#answers');
+    showList();
+    answersSection.scrollIntoView({ block: 'start' });
+  });
+  window.addEventListener('popstate', route);
+
+  /* ---- Scroll progress + ambient backdrop parallax ---- */
+  var bar = document.getElementById('read-progress');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (!reduceMotion) document.documentElement.style.setProperty('--scroll-p', p.toFixed(4));
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var reveals = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function (entries) {
+      for (var e = 0; e < entries.length; e++) {
+        if (entries[e].isIntersecting) {
+          entries[e].target.classList.add('in-view');
+          obs.unobserve(entries[e].target);
+        }
+      }
+    }, { threshold: 0.08 });
+    for (var v = 0; v < reveals.length; v++) {
+      if (!reveals[v].classList.contains('in-view')) obs.observe(reveals[v]);
+    }
+  } else {
+    var allR = document.querySelectorAll('.reveal');
+    for (var a = 0; a < allR.length; a++) allR[a].classList.add('in-view');
+  }
+
+  if (searchEl) searchEl.addEventListener('input', function () { renderList(searchEl.value); });
+  if (listEl) {
+    listEl.addEventListener('click', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('a.article-card[data-slug]') : null;
+      if (!card || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var slug = card.getAttribute('data-slug');
+      var found = articles.filter(function (a) { return a.slug === slug; })[0];
+      if (!found) return;
+      e.preventDefault();
+      history.pushState({}, '', location.pathname + '?answer=' + encodeURIComponent(found.slug) + '#answers');
+      showArticle(found);
+    });
+  }
+
+  var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Published';
+  CFG.fetchWithTimeout(url, {}, 9000).then(function (r) { return r.text(); }).then(function (text) {
+    var rows = CFG.parseGvizRows(text);
+    articles = rows.map(function (c) {
+      return {
+        publish: c[0], date: c[1], category: c[2], title: c[3], question: c[4],
+        standfirst: c[5], synopsis: c[6], answer: c[7], further: c[8],
+        slug: slugify(c[3])
+      };
+    }).filter(function (a) {
+      return /^y(es)?$/i.test((a.publish || '').trim()) && a.title && a.answer;
+    }).reverse();
+    renderList('');
+    route();
+  }).catch(function () {
+    listEl.innerHTML = '<p class="empty"><strong>Answers could not be loaded</strong>Please refresh the page, or message me on WhatsApp.</p>';
+    if (searchEl) searchEl.style.display = 'none';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('ask-form');
+  if (!form) return;
+  function countWords(text) {
+    var words = text.trim().match(/\S+/g);
+    return words ? words.length : 0;
+  }
+  var questionBox = document.getElementById('q-question');
+  var counter = document.getElementById('q-count');
+  var contactInput = document.getElementById('q-contact');
+  var contactLabel = document.getElementById('q-contact-label');
+  var deliveryRadios = form.querySelectorAll('input[name="entry.1510328661"]');
+
+  function isPrivateSelected() {
+    for (var i = 0; i < deliveryRadios.length; i++) {
+      if (deliveryRadios[i].checked && deliveryRadios[i].value.indexOf('Reply to me privately') === 0) return true;
+    }
+    return false;
+  }
+  function updateContactRequirement() {
+    var priv = isPrivateSelected();
+    contactInput.required = priv;
+    contactLabel.innerHTML = priv
+      ? 'Contact for a private reply <span class="req-highlight">(required for private reply)</span>'
+      : 'Contact for a private reply <span class="opt">(optional)</span>';
+    if (!priv) contactInput.classList.remove('needs-input');
+  }
+  for (var r = 0; r < deliveryRadios.length; r++) {
+    deliveryRadios[r].addEventListener('change', updateContactRequirement);
+  }
+  contactInput.addEventListener('input', function () {
+    if (contactInput.value.trim()) contactInput.classList.remove('needs-input');
+  });
+
+  questionBox.addEventListener('input', function () {
+    var n = countWords(questionBox.value);
+    counter.textContent = n + ' / 150 words';
+    counter.className = 'word-count' + (n > 150 ? ' over' : '');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var error = document.getElementById('q-error');
+    var btn = document.getElementById('q-submit');
+    error.style.display = 'none';
+    if (!questionBox.value.trim()) {
+      error.textContent = 'Please write your question first.';
+      error.style.display = 'block';
+      questionBox.focus();
+      return;
+    }
+    if (countWords(questionBox.value) > 150) {
+      error.textContent = 'Please keep your question to 150 words or fewer.';
+      error.style.display = 'block';
+      questionBox.focus();
+      return;
+    }
+    if (isPrivateSelected() && !contactInput.value.trim()) {
+      error.textContent = 'Please include your WhatsApp number or email so I can reply to you privately.';
+      error.style.display = 'block';
+      contactInput.classList.add('needs-input');
+      contactInput.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    var data = new FormData(form);
+    var CFG = window.CONTACT_CARD_CONFIG;
+    CFG.fetchWithTimeout(CFG.FORM_ACTION, {
+      method: 'POST', mode: 'no-cors', body: data
+    }, 10000).then(function () {
+      form.style.display = 'none';
+      document.getElementById('q-thanks').style.display = 'block';
+      document.getElementById('ask').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send Question';
+      error.textContent = 'Sorry, your question could not be sent. Please check your connection and try again, or message me on WhatsApp.';
+      error.style.display = 'block';
+    });
+  });
+  var resetBtn = document.getElementById('q-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      counter.textContent = '0 / 150 words';
+      counter.className = 'word-count';
+      updateContactRequirement();
+      var btn = document.getElementById('q-submit');
+      btn.disabled = false;
+      btn.textContent = 'Send Question';
+      document.getElementById('q-thanks').style.display = 'none';
+      form.style.display = '';
+      questionBox.focus();
+    });
+  }
+})();
+</script>
+<script>
+/* Images are view-only: block right-click save and drag-out on images */
+document.addEventListener('contextmenu', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('dragstart', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+</script>
+</body>
+</html>

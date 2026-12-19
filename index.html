@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#141517">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://docs.google.com; base-uri 'self'; form-action 'none';">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://minar-apps.github.io/contact-card/">
+<title>Mustjab Qasim Kang — Contact Card</title>
+<meta name="description" content="Contact card, weekly schedule, and Islamic Q&A for Mustjab Qasim Kang, Murabbi Silsila in Vaughan, Ahmadiyya Muslim Jama'at Canada.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mustjab Qasim Kang — Contact Card">
+<meta property="og:description" content="Contact card, weekly schedule, and Islamic Q&A for Mustjab Qasim Kang, Murabbi Silsila in Vaughan, Ahmadiyya Muslim Jama'at Canada.">
+<meta property="og:url" content="https://minar-apps.github.io/contact-card/">
+<meta property="og:image" content="https://minar-apps.github.io/contact-card/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --obsidian: #141517;
+    --obsidian-mid: #1c1d21;
+    --obsidian-deep: #0e0f11;
+    --ivory: #f7f4ec;
+    --ivory-card: #fcfaf4;
+    --ink: #1b1a17;
+    --ink-muted: #524e45;
+    --gold: #d4af37;
+    --gold-light: #f3d78a;
+    --gold-champagne: #e8c766;
+    --gold-deep: #85611f;
+    --foil: linear-gradient(108deg, #8a6420 0%, #c9a227 22%, #fff2bd 46%, #e8c766 60%, #9f7728 80%, #f5dc8e 100%);
+    --foil-soft: linear-gradient(90deg, rgba(138, 100, 32, 0.14), rgba(212, 175, 55, 0.65) 35%, rgba(255, 240, 179, 0.92) 50%, rgba(212, 175, 55, 0.65) 65%, rgba(138, 100, 32, 0.14));
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-cardstock: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--obsidian);
+    color: var(--ink);
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.58;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---- Ambient Obsidian-to-Ivory Gold-Split Backdrop ---- */
+  .ambient-backdrop {
+    position: fixed;
+    inset: -12%;
+    z-index: 0;
+    background:
+      linear-gradient(
+        calc(126deg + var(--bg-shift, 0) * 14deg),
+        #111215 0%,
+        #1f2126 calc(50% - var(--bg-shift, 0) * 14%),
+        #e8c766 calc(50% - var(--bg-shift, 0) * 14%),
+        #c9a227 calc(50.25% - var(--bg-shift, 0) * 14%),
+        #ede8dc calc(50.25% - var(--bg-shift, 0) * 14%),
+        #f8f5ee 100%
+      );
+    transition: background 0.9s var(--ease-cardstock);
+    pointer-events: none;
+  }
+  .ambient-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.2;
+    background-image: radial-gradient(rgba(138, 100, 32, 0.18) 0.6px, transparent 0.6px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  /* ---- Main Single-Card Deck Viewport ---- */
+  .viewport-shell {
+    position: relative;
+    z-index: 2;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  /* ---- Top Page Stepper Bar ---- */
+  .deck-header {
+    width: min(580px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(16, 17, 20, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    flex: none;
+  }
+  .deck-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .deck-tabs::-webkit-scrollbar { display: none; }
+  .deck-tab {
+    background: transparent;
+    border: 0;
+    color: #cfc8b8;
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s, color 0.25s;
+  }
+  .deck-tab:hover { color: var(--gold-light); }
+  .deck-tab.active {
+    background: var(--foil);
+    color: #151410;
+  }
+
+
+  /* ---- THE SINGLE RECTANGULAR CARD STAGE ---- */
+  .card-stage-wrap {
+    position: relative;
+    width: min(580px, 100%);
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+  }
+  /* Stacked physical cardstock edges underneath the active rectangle */
+  .card-stage-wrap::before,
+  .card-stage-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .card-stage-wrap::before {
+    background: #141518;
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    transform: translate(8px, 8px);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
+    z-index: 0;
+  }
+  .card-stage-wrap::after {
+    background: linear-gradient(145deg, #c9a227 0%, #8a6420 100%);
+    opacity: 0.5;
+    transform: translate(4px, 4px);
+    z-index: 1;
+  }
+
+  .card-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    background: #141517;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ---- Stacked Card Pages Inside the Same Rectangle ---- */
+  .card-page {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.4) transparent;
+  }
+  .card-page.is-active {
+    display: block;
+    z-index: 5;
+  }
+  .card-page.is-under {
+    display: block;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .card-page.is-peeling {
+    display: block;
+    z-index: 8;
+    pointer-events: none;
+    will-change: clip-path;
+  }
+
+  /* ---- SVG Curled-Paper Back-Face Flap Overlay (Exact Bottom-Right Diagonal Peel) ---- */
+  .peel-svg-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  /* ---- Interactive Resting Bottom-Right Corner Peel Trigger ---- */
+  .page-turn-corner {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 78px;
+    height: 78px;
+    z-index: 15;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    overflow: visible;
+    transition: opacity 0.25s ease;
+  }
+  .page-turn-corner.hidden-corner {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .page-turn-hint {
+    position: absolute;
+    right: 68px;
+    bottom: 14px;
+    padding: 4px 10px;
+    background: rgba(16, 17, 20, 0.86);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-light);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+    pointer-events: none;
+    transition: transform 0.35s var(--ease-cardstock), opacity 0.3s;
+  }
+  .page-turn-corner:hover .page-turn-hint {
+    transform: translateX(-4px);
+  }
+  /* Previous page subtle bottom-left button */
+  .page-prev-btn {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    background: rgba(16, 17, 20, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--gold-light);
+    font: inherit;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    transition: opacity 0.25s, transform 0.25s var(--ease-cardstock), background 0.2s;
+  }
+  .page-prev-btn:hover {
+    background: rgba(212, 175, 55, 0.22);
+    transform: translateX(-2px);
+  }
+  .page-prev-btn.hidden-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .page-prev-btn svg { width: 12px; height: 12px; }
+
+  /* ---- Heavyweight Cotton Paper Surfaces ---- */
+  .paper-dark {
+    background-color: #161719;
+    background-image:
+      linear-gradient(170deg, rgba(16, 17, 19, 0.5) 0%, rgba(18, 19, 21, 0.65) 55%, rgba(12, 13, 15, 0.78) 100%),
+      url("assets/dark_paper.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #f6f1e6;
+    border: 1px solid rgba(212, 175, 55, 0.32);
+  }
+  .paper-dark .inner-frame {
+    min-height: 100%;
+    position: relative;
+    padding: 34px 28px 72px;
+  }
+  .paper-dark .inner-frame::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .paper-ivory {
+    background-color: var(--ivory-card);
+    background-image:
+      linear-gradient(180deg, rgba(252, 250, 244, 0.76) 0%, rgba(248, 244, 234, 0.85) 100%),
+      url("assets/ivory_paper.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--ink);
+    border: 1px solid rgba(138, 100, 32, 0.28);
+  }
+  .paper-ivory .inner-frame {
+    min-height: 100%;
+    position: relative;
+    padding: 34px 28px 72px;
+  }
+  .paper-ivory .inner-frame::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .page-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* ==============================================================
+     SLOW REVERSE CUT-OUT CARDSTOCK ASSEMBLY SYSTEM
+     Every .cut-piece starts lifted/separated out of its die-cut slot
+     with a deep floating shadow, then slowly glides & locks flush.
+     ============================================================== */
+  .cut-piece {
+    will-change: transform, opacity;
+    transition:
+      transform 1.25s var(--ease-cardstock) var(--d, 0s),
+      opacity 0.9s ease var(--d, 0s),
+      box-shadow 1.25s var(--ease-cardstock) var(--d, 0s);
+  }
+  /* Pre-seated (exploded / hovering out of cardstock well) */
+  .card-page.cut-waiting .cut-piece[data-cut="drop"] {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(1.09);
+    box-shadow: 0 34px 56px rgba(0, 0, 0, 0.52);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="rise"] {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(1.06);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="left"] {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(1.04);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="right"] {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0) scale(1.04);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="ring-out"] {
+    opacity: 0;
+    transform: scale(1.32) translateY(-22px);
+    box-shadow: 0 42px 72px rgba(0, 0, 0, 0.88);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="ring-mid"] {
+    opacity: 0;
+    transform: scale(1.44) translateY(-32px);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="medallion"] {
+    opacity: 0;
+    transform: scale(0.68) translateY(34px);
+    box-shadow: 0 40px 66px rgba(0, 0, 0, 0.92);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="slot"] {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.06);
+    box-shadow: 0 30px 54px rgba(0, 0, 0, 0.78);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="arch-1"] {
+    opacity: 0;
+    transform: translate3d(-58px, -24px, 0) scale(1.12);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="arch-2"] {
+    opacity: 0;
+    transform: translate3d(58px, 18px, 0) scale(1.1);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="arch-3"] {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(1.08);
+  }
+  .card-page.cut-waiting .cut-piece[data-cut="rule"] {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  /* ---- Gold Foil Typography ---- */
+  .foil-text {
+    background: var(--foil);
+    background-size: 220% auto;
+    background-position: 0% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gold-sheen 8s ease-in-out infinite alternate;
+  }
+  @keyframes gold-sheen {
+    from { background-position: 0% center; }
+    to { background-position: 100% center; }
+  }
+
+  /* ==============================================================
+     PAGE 1: HERO WITH 3-TIER CONCENTRIC DIE-CUT RINGS
+     ============================================================== */
+  .hero-page .inner-frame { padding: 22px 26px 68px; }
+  .hero-page .page-content { text-align: center; }
+  .mark {
+    width: 44px;
+    height: 26px;
+    margin: 0 auto 12px;
+    display: block;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
+  }
+  .portrait-cutout-stage {
+    position: relative;
+    width: min(194px, 50vw);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cutout-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ring-outer {
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.06), transparent 55%),
+      linear-gradient(155deg, #22242a 0%, #141518 65%, #0e0f11 100%);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    box-shadow:
+      inset 0 2px 3px rgba(255, 240, 190, 0.14),
+      inset 0 -10px 22px rgba(0, 0, 0, 0.68),
+      0 18px 34px rgba(0, 0, 0, 0.56);
+  }
+  .ring-mid {
+    inset: 13px;
+    background: linear-gradient(160deg, #17181c 0%, #101114 100%);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    box-shadow:
+      inset 0 8px 18px rgba(0, 0, 0, 0.74),
+      inset 0 -2px 4px rgba(243, 215, 138, 0.14),
+      0 6px 14px rgba(0, 0, 0, 0.46);
+  }
+  .ring-gold-arc {
+    position: absolute;
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    pointer-events: none;
+    animation: slow-orbit 26s linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+  }
+  @keyframes slow-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .portrait-frame {
+    position: relative;
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    padding: 5px;
+    background: var(--foil);
+    box-shadow:
+      0 14px 28px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(255, 240, 179, 0.36);
+    z-index: 3;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    display: block;
+    background: #1a1b1d;
+  }
+  .salam {
+    margin: 0 0 6px;
+    font-size: 0.74rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-champagne);
+    font-weight: 600;
+  }
+  .hero-page h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.85rem, 6.4vw, 2.45rem);
+    line-height: 1.06;
+    letter-spacing: 0.02em;
+  }
+  .hero-rule {
+    width: 62px;
+    height: 1px;
+    background: var(--foil);
+    margin: 10px auto;
+  }
+  .role {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #f0ece3;
+    font-weight: 600;
+  }
+  .org-logo {
+    display: block;
+    width: min(186px, 56vw);
+    height: auto;
+    margin: 12px auto 0;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-cardstock), background 0.2s, box-shadow 0.25s;
+  }
+  .pill-btn svg { width: 16px; height: 16px; flex: none; }
+  .pill-btn.gold-solid {
+    background: var(--foil);
+    color: #16140f;
+    border: 1px solid rgba(255, 240, 179, 0.68);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42);
+  }
+  .pill-btn.gold-solid:hover { transform: translateY(-2px); }
+  .pill-btn.gold-outline {
+    background: rgba(18, 19, 22, 0.82);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.56);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.34);
+  }
+  .pill-btn.gold-outline:hover { background: rgba(212, 175, 55, 0.16); transform: translateY(-2px); }
+
+  .today-glance {
+    position: relative;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(10, 11, 13, 0.74) 0%, rgba(22, 23, 27, 0.58) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.34);
+    box-shadow:
+      inset 0 6px 14px rgba(0, 0, 0, 0.58),
+      0 8px 18px rgba(0, 0, 0, 0.25);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    width: 100%;
+    color: inherit;
+    font: inherit;
+  }
+  .today-glance::before {
+    content: "LIVE";
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    padding: 2px 8px;
+    background: var(--foil);
+    color: #151410;
+    font-size: 0.56rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+  }
+  .today-glance-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  @keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(232, 199, 102, 0.65); }
+    70% { box-shadow: 0 0 0 7px rgba(232, 199, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 199, 102, 0); }
+  }
+  .today-glance-text {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #efeae0;
+    line-height: 1.38;
+  }
+  .today-glance-arrow { color: var(--gold-light); flex: none; }
+
+  /* ==============================================================
+     PAGE 2: CONTACT DETAILS CARD
+     ============================================================== */
+  .contact-page .inner-frame { padding-top: 0; }
+  .contact-page .page-content { text-align: center; }
+  .ribbon-band {
+    background: linear-gradient(175deg, #25262b 0%, #151619 100%);
+    color: #fff;
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 26px 22px 22px;
+    border: solid transparent;
+    border-width: 0 1px 1px;
+    border-image: var(--foil) 1;
+    box-shadow: 0 14px 26px rgba(18, 16, 12, 0.26);
+  }
+  .ribbon-band .name {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 1.15;
+  }
+  .ribbon-band .sub {
+    margin: 6px 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #cfcbc1;
+    font-weight: 600;
+  }
+  .details-list {
+    max-width: 440px;
+    margin: 24px auto 0;
+    text-align: left;
+  }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+  }
+  .detail-row:first-child {
+    border-top: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+  }
+  .detail-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--ink);
+    flex: 1;
+  }
+  .detail-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(138, 100, 32, 0.36);
+    background: linear-gradient(145deg, #fffdf7 0%, #efe8d8 100%);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(18, 16, 12, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-deep);
+    flex: none;
+  }
+  .detail-icon svg { width: 16px; height: 16px; }
+  .detail-label {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+  .detail-val {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #22201b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .copy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    min-height: 34px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(138, 100, 32, 0.36);
+    box-shadow: 0 3px 8px rgba(18, 16, 12, 0.08);
+    color: var(--gold-deep);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex: none;
+    text-decoration: none;
+  }
+  .copy-chip:hover { background: #17181a; color: var(--gold-light); border-color: var(--gold); }
+  .copy-chip svg { width: 13px; height: 13px; }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 440px;
+    margin: 22px auto 0;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 14px;
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(180deg, #fffdf8 0%, #f4eee0 100%);
+    color: var(--ink);
+    border: 1px solid rgba(138, 100, 32, 0.42);
+    box-shadow: 0 6px 14px rgba(18, 16, 12, 0.09);
+  }
+  .act-btn svg { width: 16px; height: 16px; color: var(--gold-deep); flex: none; }
+  .act-btn.dark {
+    background: linear-gradient(165deg, #222328 0%, #141518 100%);
+    color: var(--gold-light);
+    border: 1px solid transparent;
+    border-image: var(--foil) 1;
+    box-shadow: 0 10px 20px rgba(18, 16, 12, 0.24);
+  }
+  .act-btn.dark svg { color: var(--gold-light); }
+
+  /* ---- Shared Editorial Section Headings ---- */
+  .kicker {
+    margin: 0 0 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .paper-ivory .kicker { color: var(--gold-deep); }
+  .paper-dark .kicker { color: var(--gold-light); }
+
+  .sec-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.75rem, 5.5vw, 2.15rem);
+    line-height: 1.12;
+  }
+  .sec-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--foil);
+    margin: 12px 0 18px;
+    transform-origin: left center;
+  }
+  .sec-rule.centered {
+    margin-left: auto;
+    margin-right: auto;
+    transform-origin: center;
+  }
+
+  /* ==============================================================
+     PAGE 3: ABOUT & WHATSAPP COMPOSER
+     ============================================================== */
+  .about-body p {
+    margin: 0 0 12px;
+    color: #2f2c26;
+    font-size: 0.93rem;
+  }
+  .about-body a { color: var(--gold-deep); font-weight: 700; }
+  .composer-box {
+    margin-top: 18px;
+    padding: 18px 16px;
+    background: linear-gradient(180deg, rgba(228, 221, 206, 0.42) 0%, rgba(246, 242, 232, 0.56) 100%);
+    border: 1px solid rgba(138, 100, 32, 0.34);
+    box-shadow: inset 0 6px 14px rgba(18, 16, 12, 0.1);
+  }
+  .composer-title {
+    margin: 0 0 4px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .composer-hint { margin: 0 0 12px; font-size: 0.82rem; color: var(--ink-muted); }
+  .topic-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .topic-pill {
+    padding: 7px 11px;
+    border: 1px solid rgba(138, 100, 32, 0.38);
+    background: linear-gradient(180deg, #fffdf8 0%, #f1eadb 100%);
+    color: #3b3528;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(18, 16, 12, 0.08);
+  }
+  .topic-pill.active {
+    background: linear-gradient(160deg, #232429 0%, #141518 100%);
+    color: var(--gold-light);
+    border-color: var(--gold);
+    box-shadow: 0 7px 14px rgba(18, 16, 12, 0.24);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+  .field label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold-deep);
+    margin-bottom: 4px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    background: rgba(255, 254, 250, 0.94);
+    border: 1px solid rgba(138, 100, 32, 0.35);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .field textarea { resize: vertical; min-height: 62px; }
+  .composer-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+  .composer-actions .act-btn { flex: 1 1 150px; }
+
+  /* ==============================================================
+     PAGE 4: 4-PLANE ARCH DIORAMA + RECESSED SCHEDULE BOARD
+     ============================================================== */
+  .schedule-page .inner-frame { padding-top: 0; }
+  .arch-diorama {
+    position: relative;
+    height: 174px;
+    margin: 0 -28px 20px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    background: #121316;
+  }
+  .diorama-back {
+    position: absolute;
+    inset: -12% 0;
+    width: 100%;
+    height: 124%;
+    object-fit: cover;
+    opacity: 0.92;
+  }
+  .diorama-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(243, 215, 138, 0.24), rgba(12, 13, 15, 0.72) 100%);
+    pointer-events: none;
+  }
+  .diorama-plane {
+    position: absolute;
+    inset: -8% -4%;
+    width: 108%;
+    height: 116%;
+    pointer-events: none;
+  }
+  .diorama-plane-1 { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75)); }
+  .diorama-plane-2 { filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.85)); }
+  .diorama-plane-3 { filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.92)); }
+  .arch-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 15, 17, 0.08) 0%, rgba(20, 21, 24, 0.96) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px;
+    z-index: 6;
+  }
+  .arch-caption {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .schedule-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .schedule-intro { margin: 0 0 12px; color: #ded7c7; font-size: 0.88rem; }
+  .act-btn.dark.namaz-board-btn { display: flex; flex-direction: column; gap: 2px; width: 100%; box-sizing: border-box; margin: 0 0 14px; text-align: center; background: var(--foil); color: #151410; border: 1px solid rgba(138, 100, 32, 0.55); border-image: none; box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28); }
+  .namaz-board-btn .namaz-board-sub { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.78; }
+  .schedule-board {
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0.78) 0%, rgba(13, 14, 17, 0.72) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.76);
+  }
+  .schedule-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .schedule-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 13px 14px;
+    background: linear-gradient(165deg, #1e2025 0%, #15161a 100%);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.08), 0 6px 14px rgba(0, 0, 0, 0.45);
+  }
+  .schedule-row.is-today {
+    margin-top: 8px;
+    background: linear-gradient(155deg, #272520 0%, #191817 100%);
+    border: 1px solid rgba(243, 215, 138, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 242, 189, 0.25), 0 14px 28px rgba(0, 0, 0, 0.72);
+  }
+  .today-pop-tab {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    padding: 2px 10px;
+    background: var(--foil);
+    color: #14130f;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.6);
+  }
+  .schedule-row.hidden-row { display: none; }
+  .schedule-row .day {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.12;
+    color: #fff;
+  }
+  .schedule-row .focus {
+    margin: 5px 0 0;
+    font-family: "Archivo", sans-serif;
+    font-size: 0.63rem;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #e2cfa0;
+    font-weight: 700;
+  }
+  .schedule-row .status {
+    margin: 1px 0 2px;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .schedule-row .where { margin: 0; font-weight: 600; color: #f4efe4; font-size: 0.9rem; line-height: 1.4; }
+  .schedule-row .where + .status,
+  .schedule-row .where + div .status,
+  .schedule-row div + .status { margin-top: 10px; }
+  .schedule-note {
+    border-top: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .schedule-note h3 { margin: 0 0 4px; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); }
+  .schedule-note p { margin: 0; color: #e4ddd0; font-size: 0.88rem; }
+
+  /* ==============================================================
+     PAGE 5: ASK AN ISLAMIC QUESTION
+     ============================================================== */
+  .ask-body p { margin: 0 0 13px; color: #2f2c26; font-size: 0.95rem; }
+  .ask-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .recent-answers {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+  }
+  .recent-answers[hidden] { display: none; }
+  .recent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .recent-label { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin: 0; }
+  .recent-count { font-size: 0.72rem; color: var(--ink-muted); font-weight: 600; }
+  .recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 243, 233, 0.92) 100%);
+    border: 1px solid rgba(138, 100, 32, 0.28);
+    box-shadow: 0 4px 10px rgba(18, 16, 12, 0.06);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .recent-cat { display: block; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-bottom: 2px; }
+  .recent-title { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; font-weight: 700; line-height: 1.2; color: #161512; }
+  .recent-arrow { color: var(--gold-deep); flex: none; }
+
+  /* ==============================================================
+     PAGE 6: QR MAT WINDOW & MOTTO
+     ============================================================== */
+  .qr-page .page-content { text-align: center; }
+  .qr-mat-window {
+    display: inline-block;
+    padding: 14px;
+    background: linear-gradient(155deg, #efe9db 0%, #e4dcc8 100%);
+    border: 1px solid rgba(138, 100, 32, 0.34);
+    box-shadow: inset 0 6px 14px rgba(18, 16, 12, 0.14), 0 14px 30px rgba(18, 16, 12, 0.12);
+    margin: 4px auto 0;
+  }
+  .qr-frame {
+    display: block;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid transparent;
+    border-image: var(--foil) 1;
+    box-shadow: 0 4px 12px rgba(18, 16, 12, 0.12);
+  }
+  .qr-frame img { width: min(184px, 52vw); height: auto; display: block; filter: contrast(1.12); }
+  .qr-caption { margin: 16px auto 0; max-width: 360px; color: var(--ink-muted); font-size: 0.9rem; }
+  .qr-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .motto-wrap {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid transparent;
+    border-image: var(--foil-soft) 1;
+  }
+  .motto-wrap img { width: min(136px, 40vw); height: auto; display: block; margin: 0 auto; box-shadow: 0 12px 24px rgba(18, 16, 12, 0.2); }
+
+  /* ---- Bottom Quick-Action Dock ---- */
+  .floating-bar {
+    width: min(580px, 100%);
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: rgba(18, 19, 22, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+  .floating-bar a,
+  .floating-bar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 54px;
+    padding: 6px 4px;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-left: 1px solid rgba(212, 175, 55, 0.24);
+    color: #f6f2e8;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .floating-bar a:first-child { border-left: 0; }
+  .floating-bar svg { width: 18px; height: 18px; color: var(--gold-light); flex: none; }
+  .floating-bar a:hover, .floating-bar button:hover { background: rgba(212, 175, 55, 0.16); color: var(--gold-light); }
+
+  /* ---- Toast Notification ---- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 82px;
+    transform: translate(-50%, 14px);
+    z-index: 80;
+    background: #141517;
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-luxury);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 520px) {
+    .paper-dark .inner-frame, .paper-ivory .inner-frame { padding: 26px 18px 68px; }
+    .arch-diorama { margin: 0 -18px 16px; height: 148px; }
+    .form-grid, .ask-actions { grid-template-columns: 1fr; }
+    .schedule-row { grid-template-columns: 100px 1fr; gap: 10px; padding: 11px 10px; }
+    .page-turn-hint { right: 54px; bottom: 10px; font-size: 0.58rem; padding: 3px 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cut-piece { transition: none !important; opacity: 1 !important; transform: none !important; }
+    .foil-text, .ring-gold-arc { animation: none; }
+  }
+
+  /* ---- Live Paper Cut-Out Weather Atmosphere (Vaughan, ON) ---- */
+  .weather-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .weather-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .hero-page[data-weather="cloudy"] .weather-cloudy,
+  .hero-page[data-weather="snow"] .weather-snow,
+  .hero-page[data-weather="rain"] .weather-rain,
+  .hero-page[data-weather="sun"] .weather-sun,
+  .hero-page[data-weather="night"] .weather-night {
+    opacity: 1;
+  }
+  .paper-cloud {
+    position: absolute;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.72));
+    opacity: 0.85;
+  }
+  .cloud-a {
+    top: 28px;
+    left: -24px;
+    width: 190px;
+    animation: cloud-drift-a 16s ease-in-out infinite alternate;
+  }
+  .cloud-b {
+    top: 56px;
+    right: -28px;
+    width: 210px;
+    animation: cloud-drift-b 20s ease-in-out infinite alternate;
+  }
+  @keyframes cloud-drift-a {
+    from { transform: translateX(0px) translateY(0px); }
+    to { transform: translateX(26px) translateY(4px); }
+  }
+  @keyframes cloud-drift-b {
+    from { transform: translateX(0px) translateY(0px); }
+    to { transform: translateX(-28px) translateY(5px); }
+  }
+  .paper-flake {
+    position: absolute;
+    top: -18px;
+    left: var(--x, 50%);
+    width: var(--sz, 10px);
+    height: var(--sz, 10px);
+    opacity: 0;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+    animation: flake-fall var(--dur, 9s) linear infinite;
+    animation-delay: var(--del, 0s);
+  }
+  @keyframes flake-fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.75; }
+    85% { opacity: 0.65; }
+    100% { transform: translateY(520px) translateX(var(--drift, 24px)) rotate(180deg); opacity: 0; }
+  }
+  .gold-rain {
+    position: absolute;
+    top: -60px;
+    left: var(--x, 50%);
+    width: 1px;
+    height: var(--len, 42px);
+    background: linear-gradient(180deg, transparent 0%, rgba(243, 215, 138, 0.55) 70%, rgba(255, 244, 200, 0.85) 100%);
+    transform: rotate(10deg);
+    opacity: 0;
+    animation: rain-fall var(--dur, 1.8s) linear infinite;
+    animation-delay: var(--del, 0s);
+  }
+  @keyframes rain-fall {
+    0% { transform: translate3d(0, 0, 0) rotate(10deg); opacity: 0; }
+    15% { opacity: 0.55; }
+    85% { opacity: 0.45; }
+    100% { transform: translate3d(-48px, 620px, 0) rotate(10deg); opacity: 0; }
+  }
+  .paper-sun {
+    position: absolute;
+    top: -36px;
+    right: -36px;
+    width: 170px;
+    height: 170px;
+    opacity: 0.68;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+    animation: slow-orbit 38s linear infinite;
+  }
+  .paper-moon {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    width: 54px;
+    height: 54px;
+    opacity: 0.82;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
+  }
+  .paper-star {
+    position: absolute;
+    width: var(--sz, 9px);
+    height: var(--sz, 9px);
+    top: var(--y, 20%);
+    left: var(--x, 20%);
+    opacity: 0.25;
+    animation: star-twinkle var(--dur, 3.6s) ease-in-out infinite alternate;
+    animation-delay: var(--del, 0s);
+  }
+  @keyframes star-twinkle {
+    from { opacity: 0.2; transform: scale(0.85); }
+    to { opacity: 0.85; transform: scale(1.12); }
+  }
+  .weather-badge {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(16, 17, 20, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.48);
+    color: var(--gold-light);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .weather-badge[hidden] { display: none; }
+  .weather-badge svg { width: 13px; height: 13px; flex: none; }
+
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+  }
+
+  /* Images are view-only: no long-press save, drag or selection */
+  img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+</style>
+</head>
+<body>
+
+<div class="ambient-backdrop" id="ambient-backdrop" aria-hidden="true"></div>
+<div class="ambient-grain" aria-hidden="true"></div>
+
+<div class="viewport-shell">
+  <!-- TOP PAGE STEPPER -->
+  <header class="deck-header" aria-label="Card pages">
+    <nav class="deck-tabs" id="deck-tabs" role="tablist">
+      <button type="button" class="deck-tab active" id="tab-0" data-page="0" role="tab" aria-selected="true" aria-controls="panel-0">Card</button>
+      <button type="button" class="deck-tab" id="tab-1" data-page="1" role="tab" aria-selected="false" aria-controls="panel-1">Contact</button>
+      <button type="button" class="deck-tab" id="tab-2" data-page="2" role="tab" aria-selected="false" aria-controls="panel-2">About</button>
+      <button type="button" class="deck-tab" id="tab-3" data-page="3" role="tab" aria-selected="false" aria-controls="panel-3">Schedule</button>
+      <button type="button" class="deck-tab" id="tab-4" data-page="4" role="tab" aria-selected="false" aria-controls="panel-4">Ask</button>
+      <button type="button" class="deck-tab" id="tab-5" data-page="5" role="tab" aria-selected="false" aria-controls="panel-5">QR</button>
+    </nav>
+  </header>
+
+  <!-- SINGLE RECTANGULAR CARD DECK STAGE -->
+  <main class="card-stage-wrap">
+    <div class="card-stage" id="card-stage">
+
+      <!-- ======================================================
+           PAGE 0: HERO CARD (DARK COTTON PAPER)
+           ====================================================== -->
+      <section class="card-page paper-dark hero-page is-active cut-waiting" id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-page-index="0" data-theme="dark" data-weather="" aria-label="Mustjab Qasim Kang">
+        <div class="weather-badge" id="weather-badge" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="weather-badge-text">Vaughan</span>
+        </div>
+        <div class="weather-stage" aria-hidden="true">
+          <div class="weather-layer weather-cloudy">
+            <svg class="paper-cloud cloud-a" viewBox="0 0 220 96" fill="none">
+              <path d="M26,78 H194 C205,78 214,69 214,58 C214,47 205,38 194,38 C191,20 175,8 156,8 C142,8 129,15 122,26 C116,22 108,19 100,19 C81,19 66,34 65,52 C60,49 54,48 48,48 C34,48 22,59 22,73 C22,75 24,78 26,78 Z" fill="#1d1f24" stroke="rgba(212,175,55,0.34)" stroke-width="1.2"/>
+            </svg>
+            <svg class="paper-cloud cloud-b" viewBox="0 0 220 96" fill="none">
+              <path d="M26,78 H194 C205,78 214,69 214,58 C214,47 205,38 194,38 C191,20 175,8 156,8 C142,8 129,15 122,26 C116,22 108,19 100,19 C81,19 66,34 65,52 C60,49 54,48 48,48 C34,48 22,59 22,73 C22,75 24,78 26,78 Z" fill="#18191d" stroke="rgba(232,199,102,0.28)" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <div class="weather-layer weather-snow" id="weather-snow-layer"></div>
+          <div class="weather-layer weather-rain" id="weather-rain-layer"></div>
+          <div class="weather-layer weather-sun">
+            <svg class="paper-sun" viewBox="0 0 180 180" fill="none">
+              <circle cx="90" cy="90" r="68" fill="#1d1f24" stroke="rgba(243,215,138,0.4)" stroke-width="1.2" stroke-dasharray="6 10"/>
+              <circle cx="90" cy="90" r="50" fill="#23211b" stroke="rgba(212,175,55,0.65)" stroke-width="1.5"/>
+              <circle cx="90" cy="90" r="32" fill="url(#gold-foil-svg)" opacity="0.88"/>
+            </svg>
+          </div>
+          <div class="weather-layer weather-night" id="weather-night-layer">
+            <svg class="paper-moon" viewBox="0 0 64 64" fill="none">
+              <path d="M40,10 C26,12 16,24 18,38 C20,50 31,58 43,56 C33,52 28,42 30,31 C31,21 35,14 40,10 Z" fill="url(#gold-foil-svg)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="inner-frame">
+          <div class="page-content">
+            <svg class="mark cut-piece" data-cut="drop" style="--d:0.06s" viewBox="0 0 64 38" fill="none" stroke="url(#gold-foil-svg)" stroke-width="1.6" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold-foil-svg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8a6420"/>
+                  <stop offset=".35" stop-color="#e8c766"/>
+                  <stop offset=".55" stop-color="#fff0b3"/>
+                  <stop offset=".8" stop-color="#c9a227"/>
+                  <stop offset="1" stop-color="#f6dd8f"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="22" height="22" transform="rotate(45 19 19)"/>
+              <rect x="34" y="8" width="22" height="22" transform="rotate(45 45 19)"/>
+            </svg>
+
+            <div class="portrait-cutout-stage">
+              <div class="cutout-ring ring-outer cut-piece" data-cut="ring-out" style="--d:0.16s" aria-hidden="true"></div>
+              <div class="cutout-ring ring-mid cut-piece" data-cut="ring-mid" style="--d:0.32s" aria-hidden="true"></div>
+              <svg class="ring-gold-arc" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <circle cx="120" cy="120" r="112" stroke="url(#gold-foil-svg)" stroke-width="1.4" stroke-dasharray="115 590" stroke-linecap="round" opacity="0.82"/>
+                <circle cx="120" cy="120" r="112" stroke="url(#gold-foil-svg)" stroke-width="0.8" stroke-dasharray="32 673" stroke-dashoffset="-350" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+              <div class="portrait-frame cut-piece" data-cut="medallion" style="--d:0.48s">
+                <img id="hero-portrait" src="assets/portrait.jpg" alt="Mustjab Qasim Kang holding his young son">
+              </div>
+            </div>
+
+            <p class="salam cut-piece" data-cut="drop" style="--d:0.62s">Assalamu alaikum</p>
+            <h1 class="foil-text cut-piece" data-cut="rise" style="--d:0.72s">Mustjab Qasim Kang</h1>
+            <div class="hero-rule cut-piece" data-cut="rule" style="--d:0.84s" aria-hidden="true"></div>
+            <p class="role cut-piece" data-cut="rise" style="--d:0.9s">Murabbi Silsila &middot; Vaughan</p>
+            <img class="org-logo cut-piece" data-cut="drop" style="--d:1.0s" src="assets/org_logo.png" alt="Ahmadiyya Muslim Jama'at Canada logo">
+
+            <div class="hero-cta-row cut-piece" data-cut="rise" style="--d:1.1s">
+              <button class="pill-btn gold-solid save-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                Save Contact
+              </button>
+              <a class="pill-btn gold-outline" href="https://wa.me/14163715792" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                WhatsApp
+              </a>
+              <button class="pill-btn gold-outline share-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Share
+              </button>
+            </div>
+
+            <button type="button" class="today-glance cut-piece" data-cut="slot" style="--d:1.22s" id="today-glance" data-jump-page="3">
+              <div>
+                <span class="today-glance-label"><span id="today-glance-day">Weekly Schedule</span></span>
+                <p class="today-glance-text" id="today-glance-summary">Halqa focus and weekly activities &mdash; message me on WhatsApp for exact times and venues.</p>
+              </div>
+              <svg class="today-glance-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE 1: CONTACT DETAILS (IVORY COTTON PAPER)
+           ====================================================== -->
+      <section class="card-page paper-ivory contact-page cut-waiting" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-page-index="1" data-theme="ivory" aria-label="Contact details">
+        <div class="inner-frame">
+          <div class="page-content">
+            <div class="ribbon-band cut-piece" data-cut="drop" style="--d:0.08s">
+              <p class="name foil-text">Mustjab Qasim Kang</p>
+              <p class="sub">Murabbi Silsila, Vaughan</p>
+            </div>
+
+            <div class="details-list">
+              <div class="detail-row cut-piece" data-cut="left" style="--d:0.24s">
+                <a class="detail-main" href="mailto:mustjab.qasim@ahmadiyya.ca">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  </span>
+                  <span>
+                    <span class="detail-label">Email</span>
+                    <span class="detail-val">mustjab.qasim@ahmadiyya.ca</span>
+                  </span>
+                </a>
+                <button class="copy-chip" type="button" data-copy="mustjab.qasim@ahmadiyya.ca" data-label="Email">Copy</button>
+              </div>
+
+              <div class="detail-row cut-piece" data-cut="right" style="--d:0.38s">
+                <a class="detail-main" href="tel:+14163715792">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <span>
+                    <span class="detail-label">Phone &amp; WhatsApp</span>
+                    <span class="detail-val">+1 (416) 371-5792</span>
+                  </span>
+                </a>
+                <button class="copy-chip" type="button" data-copy="+1 (416) 371-5792" data-label="Phone number">Copy</button>
+              </div>
+
+              <div class="detail-row cut-piece" data-cut="left" style="--d:0.52s">
+                <a class="detail-main" href="https://www.instagram.com/mustjab_qasim_/" target="_blank" rel="noopener noreferrer">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </span>
+                  <span>
+                    <span class="detail-label">Instagram</span>
+                    <span class="detail-val">@mustjab_qasim_</span>
+                  </span>
+                </a>
+                <a class="copy-chip" href="https://www.instagram.com/mustjab_qasim_/" target="_blank" rel="noopener noreferrer">Open</a>
+              </div>
+
+              <div class="detail-row cut-piece" data-cut="right" style="--d:0.66s">
+                <div class="detail-main">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span>
+                    <span class="detail-label">Serving</span>
+                    <span class="detail-val">Vaughan, Ontario, Canada</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-grid">
+              <a class="act-btn dark cut-piece" data-cut="drop" style="--d:0.78s" href="https://wa.me/14163715792" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="act-btn cut-piece" data-cut="drop" style="--d:0.88s" href="tel:+14163715792">Call</a>
+              <a class="act-btn cut-piece" data-cut="drop" style="--d:0.98s" href="mailto:mustjab.qasim@ahmadiyya.ca">Email</a>
+              <button class="act-btn save-btn cut-piece" data-cut="drop" style="--d:1.08s" type="button">Save Contact</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE 2: ABOUT & GUIDED WHATSAPP COMPOSER (IVORY)
+           ====================================================== -->
+      <section class="card-page paper-ivory cut-waiting" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-page-index="2" data-theme="ivory" aria-label="About">
+        <div class="inner-frame">
+          <div class="page-content">
+            <p class="kicker cut-piece" data-cut="drop" style="--d:0.06s">At your service</p>
+            <h2 class="sec-title cut-piece" data-cut="left" style="--d:0.16s">About</h2>
+            <div class="sec-rule cut-piece" data-cut="rule" style="--d:0.26s" aria-hidden="true"></div>
+
+            <div class="about-body">
+              <p class="cut-piece" data-cut="rise" style="--d:0.32s">I am a Murabbi Silsila serving in Vaughan, Ontario, with the Ahmadiyya Muslim Jama&rsquo;at Canada. My work is centred on teaching, pastoral care, and helping members of the Jama&rsquo;at grow in their faith and their connection with the Holy Qur&rsquo;an.</p>
+              <p class="cut-piece" data-cut="rise" style="--d:0.44s">I lead the Friday Jumu&rsquo;ah service for Toronto West Jama&rsquo;at and teach the weekly Qur&rsquo;an class at Baitul Ghaffar for Kleinburg North &amp; South, alongside local Namaz centre classes and youth sessions. I also write for Al Hakam and the Ahmadiyya Gazette Canada.</p>
+            </div>
+
+            <div class="composer-box cut-piece" data-cut="slot" style="--d:0.56s" id="message-composer">
+              <h3 class="composer-title">Start a WhatsApp Message</h3>
+              <p class="composer-hint">For personal matters, meetings, classes, or Jama&rsquo;at inquiries.</p>
+
+              <div class="topic-pills" role="group" aria-label="Message topic">
+                <button type="button" class="topic-pill active cut-piece" data-cut="drop" style="--d:0.66s" data-topic="Pastoral Support">Pastoral Support</button>
+                <button type="button" class="topic-pill cut-piece" data-cut="drop" style="--d:0.74s" data-topic="Meeting / Home Visit">Meeting / Visit</button>
+                <button type="button" class="topic-pill cut-piece" data-cut="drop" style="--d:0.82s" data-topic="Qur'an / Atfal Class">Qur&rsquo;an / Atfal Class</button>
+                <button type="button" class="topic-pill cut-piece" data-cut="drop" style="--d:0.9s" data-topic="Halqa / Event Matter">Halqa / Event</button>
+                <button type="button" class="topic-pill cut-piece" data-cut="drop" style="--d:0.98s" data-topic="General Inquiry">General</button>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="msg-name">Full Name</label>
+                  <input id="msg-name" type="text" placeholder="e.g., Ahmad Khan" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="msg-halqa">Halqa / Jama&rsquo;at</label>
+                  <input id="msg-halqa" type="text" placeholder="e.g., Kleinburg North">
+                </div>
+              </div>
+              <div class="field">
+                <label for="msg-note">Brief Note</label>
+                <textarea id="msg-note" placeholder="Share a short note about how I can help..."></textarea>
+              </div>
+
+              <div class="composer-actions">
+                <button type="button" class="act-btn dark" id="send-wa-btn">Open in WhatsApp</button>
+                <button type="button" class="act-btn" id="copy-wa-btn">Copy Draft</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE 3: 4-PLANE ARCH DIORAMA + RECESSED SCHEDULE (DARK)
+           ====================================================== -->
+      <section class="card-page paper-dark schedule-page cut-waiting" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-page-index="3" data-theme="dark" aria-label="Weekly schedule">
+        <div class="inner-frame">
+          <div class="page-content">
+            <div class="arch-diorama" aria-hidden="true">
+              <img class="diorama-back" src="assets/gold_arch.jpg" alt="" loading="lazy">
+              <div class="diorama-glow"></div>
+              <svg class="diorama-plane diorama-plane-1 cut-piece" data-cut="arch-1" style="--d:0.1s" viewBox="0 0 600 260" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="cut-gold-1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#8a6420"/>
+                    <stop offset="50%" stop-color="#f3d78a"/>
+                    <stop offset="100%" stop-color="#a67c24"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,0 H600 V260 H455 V162 C455,102 382,62 300,34 C218,62 145,102 145,162 V260 H0 Z" fill="#1e2025"/>
+                <path d="M145,260 V162 C145,102 218,62 300,34 C382,62 455,102 455,162 V260" fill="none" stroke="url(#cut-gold-1)" stroke-width="1.4" opacity="0.72"/>
+              </svg>
+              <svg class="diorama-plane diorama-plane-2 cut-piece" data-cut="arch-2" style="--d:0.26s" viewBox="0 0 600 260" preserveAspectRatio="none">
+                <path d="M0,0 H600 V260 H500 V156 C500,82 408,42 300,12 C192,42 100,82 100,156 V260 H0 Z" fill="#17181c"/>
+                <path d="M100,260 V156 C100,82 192,42 300,12 C408,42 500,82 500,156 V260" fill="none" stroke="#e8c766" stroke-width="1.1" opacity="0.52"/>
+              </svg>
+              <svg class="diorama-plane diorama-plane-3 cut-piece" data-cut="arch-3" style="--d:0.42s" viewBox="0 0 600 260" preserveAspectRatio="none">
+                <path d="M0,0 H600 V260 H544 V144 C544,68 450,24 300,0 C150,24 56,68 56,144 V260 H0 Z" fill="#121316"/>
+                <path d="M56,260 V144 C56,68 150,24 300,0 C450,24 544,68 544,144 V260" fill="none" stroke="#c9a227" stroke-width="1" opacity="0.4"/>
+              </svg>
+              <div class="arch-overlay">
+                <span class="arch-caption">Weekly Presence &amp; Halqa Focus</span>
+              </div>
+            </div>
+
+            <div class="schedule-header-row">
+              <div>
+                <p class="kicker cut-piece" data-cut="drop" style="--d:0.2s">Halqa Focus &amp; Activities</p>
+                <h2 class="sec-title foil-text cut-piece" data-cut="left" style="--d:0.3s">Weekly Schedule</h2>
+              </div>
+            </div>
+            <div class="sec-rule cut-piece" data-cut="rule" style="--d:0.42s" aria-hidden="true"></div>
+            <p class="schedule-intro">For exact times and venues, please message me on WhatsApp.</p>
+
+            <a class="act-btn dark namaz-board-btn cut-piece" data-cut="drop" style="--d:0.44s" href="https://minar-apps.github.io/prayer-board/" target="_blank" rel="noopener noreferrer" aria-label="Open the Namaz board for current Namaz times and nearest mosques">
+              <span>Namaz Times &amp; Nearest Mosques</span>
+              <span class="namaz-board-sub">Current Namaz schedule &middot; nearest mosques</span>
+            </a>
+
+            <div class="schedule-board">
+              <ul class="schedule-list" id="schedule-list">
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.46s" data-day="Monday">
+                  <div class="day">Monday<p class="focus">Halqa Focus &mdash; Kleinburg North &amp; South</p></div>
+                  <div>
+                    <p class="status">Qur&rsquo;an Class</p>
+                  </div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.58s" data-day="Tuesday">
+                  <div class="day">Tuesday<p class="focus">Halqa Focus &mdash; Kleinburg North &amp; South</p></div>
+                  <div>
+                    <p class="status">Tabligh</p>
+                    <p class="where">York University</p>
+                    <p class="status">Atfal Class</p>
+                  </div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.7s" data-day="Wednesday">
+                  <div class="day">Wednesday<p class="focus">Halqa Focus &mdash; Woodbridge East</p></div>
+                  <div><p class="status">Isha</p><p class="where">Woodbridge East</p></div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.82s" data-day="Thursday">
+                  <div class="day">Thursday<p class="focus">Halqa Focus &mdash; Woodbridge West</p></div>
+                  <div><p class="status">Isha</p><p class="where">Woodbridge West</p></div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.94s" data-day="Friday">
+                  <div class="day">Friday</div>
+                  <div>
+                    <p class="status">Jumu&rsquo;ah</p>
+                    <p class="where">Toronto</p>
+                    <p class="status">Atfal Class</p>
+                    <p class="where">Woodbridge West &amp; East</p>
+                  </div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:1.06s" data-day="Saturday">
+                  <div class="day">Saturday<p class="focus">Halqa Focus &mdash; Woodbridge South</p></div>
+                  <div>
+                    <p class="status">Isha</p>
+                    <p class="where">Woodbridge South</p>
+                  </div>
+                </li>
+                <li class="schedule-row cut-piece" data-cut="slot" style="--d:1.18s" data-day="Sunday">
+                  <div class="day">Sunday<p class="focus">Halqa Focus &mdash; Kleinburg North &amp; South</p></div>
+                  <div>
+                    <p class="status">Khuddam Korner</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="schedule-note">
+              <h3>Note</h3>
+              <p>Community meetings and home visits also mean I am away from the centre.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE 4: ASK AN ISLAMIC QUESTION (IVORY)
+           ====================================================== -->
+      <section class="card-page paper-ivory cut-waiting" id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-page-index="4" data-theme="ivory" aria-label="Ask an Islamic question">
+        <div class="inner-frame">
+          <div class="page-content">
+            <p class="kicker cut-piece" data-cut="drop" style="--d:0.08s">Questions Welcome</p>
+            <h2 class="sec-title cut-piece" data-cut="left" style="--d:0.2s">Ask an Islamic Question</h2>
+            <div class="sec-rule cut-piece" data-cut="rule" style="--d:0.32s" aria-hidden="true"></div>
+            <div class="ask-body">
+              <p class="cut-piece" data-cut="rise" style="--d:0.4s">Have a question about Islam or Ahmadiyyat? You can ask with your name, or completely anonymously &mdash; whatever you are comfortable with.</p>
+              <p class="cut-piece" data-cut="rise" style="--d:0.54s">Answers to anonymous questions are posted on the Answers page, without any names, so everyone can benefit.</p>
+            </div>
+            <div class="ask-actions">
+              <a class="act-btn dark cut-piece" data-cut="drop" style="--d:0.68s" href="answers/#ask" target="_blank" rel="noopener noreferrer">Ask a Question</a>
+              <a class="act-btn cut-piece" data-cut="drop" style="--d:0.82s" href="answers/#answers" target="_blank" rel="noopener noreferrer">View Answers</a>
+            </div>
+
+            <div class="recent-answers cut-piece" data-cut="rise" style="--d:0.94s" id="recent-answers" hidden>
+              <div class="recent-head">
+                <p class="recent-label">Latest Published Answers</p>
+                <span class="recent-count" id="recent-count"></span>
+              </div>
+              <div id="recent-answers-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE 5: QR MAT WINDOW & MOTTO (IVORY)
+           ====================================================== -->
+      <section class="card-page paper-ivory qr-page cut-waiting" id="panel-5" role="tabpanel" aria-labelledby="tab-5" data-page-index="5" data-theme="ivory" aria-label="Scan to save">
+        <div class="inner-frame">
+          <div class="page-content">
+            <p class="kicker cut-piece" data-cut="drop" style="--d:0.08s">Instant Save</p>
+            <h2 class="sec-title cut-piece" data-cut="rise" style="--d:0.2s">Scan to Save My Contact</h2>
+            <div class="sec-rule centered cut-piece" data-cut="rule" style="--d:0.32s" aria-hidden="true"></div>
+
+            <div class="qr-mat-window cut-piece" data-cut="drop" style="--d:0.44s">
+              <div class="qr-frame cut-piece" data-cut="slot" style="--d:0.62s">
+                <img src="assets/qr_code.png" alt="QR code containing Mustjab Qasim Kang's contact details" loading="lazy">
+              </div>
+            </div>
+            <p class="qr-caption cut-piece" data-cut="rise" style="--d:0.78s">Point a phone camera at the code, tap the contact that appears, and save &mdash; name, number and email go straight into Contacts.</p>
+
+            <div class="qr-btns">
+              <button class="act-btn dark save-btn cut-piece" data-cut="drop" style="--d:0.9s" type="button">Download Contact (.vcf)</button>
+              <button class="act-btn share-btn cut-piece" data-cut="drop" style="--d:1.02s" type="button">Share Card Link</button>
+            </div>
+
+            <div class="motto-wrap cut-piece" data-cut="rise" style="--d:1.14s">
+              <img src="assets/motto.jpg" alt="Love for All, Hatred for None" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE SVG CURLED-PAPER FLAP OVERLAY (RENDERED FOR BOTH RESTING CORNER & FULL PAGE PEEL) -->
+      <svg class="peel-svg-overlay" id="peel-svg" aria-hidden="true">
+        <defs>
+          <filter id="peel-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="-8" dy="-6" stdDeviation="10" flood-color="#000000" flood-opacity="0.46"/>
+          </filter>
+          <!-- Matte ivory underside with brushed gold diagonal crease sheen -->
+          <linearGradient id="flap-grad-ivory" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ded5be"/>
+            <stop offset="34%" stop-color="#f8f4e8"/>
+            <stop offset="56%" stop-color="#fffdf8"/>
+            <stop offset="86%" stop-color="#e5d4a6"/>
+            <stop offset="100%" stop-color="#c9a227"/>
+          </linearGradient>
+          <!-- Matte obsidian underside with warm gold foil diagonal sheen -->
+          <linearGradient id="flap-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#111216"/>
+            <stop offset="36%" stop-color="#25272e"/>
+            <stop offset="62%" stop-color="#33302a"/>
+            <stop offset="88%" stop-color="#b68d2c"/>
+            <stop offset="100%" stop-color="#f3d78a"/>
+          </linearGradient>
+        </defs>
+        <polygon id="peel-flap-poly" points="" fill="url(#flap-grad-dark)" filter="url(#peel-shadow)"/>
+        <line id="peel-crease-line" x1="0" y1="0" x2="0" y2="0" stroke="rgba(243,215,138,0.65)" stroke-width="1.2"/>
+      </svg>
+
+      <!-- INTERACTIVE BOTTOM-RIGHT PEELED CORNER BUTTON -->
+      <button type="button" class="page-turn-corner" id="page-turn-corner" aria-label="Next page" title="Next page">
+        <span class="page-turn-hint" id="page-turn-hint">Contact &rsaquo;</span>
+      </button>
+
+      <!-- PREVIOUS PAGE BUTTON -->
+      <button type="button" class="page-prev-btn hidden-btn" id="page-prev-btn" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM QUICK-ACTION DOCK -->
+  <nav class="floating-bar" aria-label="Quick contact">
+    <a href="https://wa.me/14163715792" target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <button class="save-btn" type="button" aria-label="Save my contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Save
+    </button>
+    <button type="button" data-jump-page="3" aria-label="Jump to weekly schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Schedule
+    </button>
+    <a href="https://minar-apps.github.io/prayer-board/" target="_blank" rel="noopener noreferrer" aria-label="Open the Namaz board for current Namaz times and nearest mosques">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      Namaz
+    </a>
+    <button type="button" data-jump-page="4" aria-label="Ask an Islamic question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Ask
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script>
+(function () {
+  var CFG = window.CONTACT_CARD_CONFIG;
+  var CARD_URL = CFG.CARD_URL;
+  var ANSWERS_BASE = CFG.ANSWERS_BASE;
+  var SHEET_ID = CFG.SHEET_ID;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var stage = document.getElementById('card-stage');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.card-page'));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.deck-tab'));
+  var peelSvg = document.getElementById('peel-svg');
+  var peelFlap = document.getElementById('peel-flap-poly');
+  var peelCrease = document.getElementById('peel-crease-line');
+  var turnCorner = document.getElementById('page-turn-corner');
+  var turnHint = document.getElementById('page-turn-hint');
+  var prevBtn = document.getElementById('page-prev-btn');
+  var pageNames = ['Card', 'Contact', 'About', 'Schedule', 'Ask', 'QR'];
+
+  var currentIndex = 0;
+  var isAnimating = false;
+  var cornerHover = false;
+
+
+  
+  /* ---- Live Vaughan Weather Atmosphere via Open-Meteo (No API Key, CORS-Enabled) ---- */
+  (function initWeather() {
+    var heroPageEl = document.querySelector('.hero-page');
+    var badgeEl = document.getElementById('weather-badge');
+    var badgeText = document.getElementById('weather-badge-text');
+    var snowLayer = document.getElementById('weather-snow-layer');
+    var rainLayer = document.getElementById('weather-rain-layer');
+    var nightLayer = document.getElementById('weather-night-layer');
+    if (!heroPageEl) return;
+
+    if (!reduceMotion && snowLayer) {
+      for (var sf = 0; sf < 16; sf++) {
+        var fl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        fl.setAttribute('viewBox', '0 0 20 20');
+        fl.setAttribute('class', 'paper-flake');
+        fl.style.setProperty('--x', (6 + (sf * 6.1) % 88).toFixed(1) + '%');
+        fl.style.setProperty('--sz', (8 + (sf % 4) * 3) + 'px');
+        fl.style.setProperty('--dur', (7.5 + (sf % 5) * 1.6) + 's');
+        fl.style.setProperty('--del', (-sf * 0.9) + 's');
+        fl.style.setProperty('--drift', ((sf % 2 === 0 ? 1 : -1) * (14 + (sf % 3) * 10)) + 'px');
+        fl.innerHTML = '<polygon points="10,1 13,7 19,10 13,13 10,19 7,13 1,10 7,7" fill="' + (sf % 3 === 0 ? '#f3d78a' : '#f7f4ec') + '" opacity="0.82"/>';
+        snowLayer.appendChild(fl);
+      }
+    }
+    if (!reduceMotion && rainLayer) {
+      for (var rf = 0; rf < 22; rf++) {
+        var drop = document.createElement('span');
+        drop.className = 'gold-rain';
+        drop.style.setProperty('--x', (4 + (rf * 4.5) % 94).toFixed(1) + '%');
+        drop.style.setProperty('--len', (28 + (rf % 4) * 12) + 'px');
+        drop.style.setProperty('--dur', (1.35 + (rf % 5) * 0.22) + 's');
+        drop.style.setProperty('--del', (-rf * 0.28) + 's');
+        rainLayer.appendChild(drop);
+      }
+    }
+    if (!reduceMotion && nightLayer) {
+      var starCoords = [[12,14],[24,22],[34,10],[72,18],[84,30],[16,38],[64,12],[46,16],[88,16]];
+      for (var st = 0; st < starCoords.length; st++) {
+        var star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        star.setAttribute('viewBox', '0 0 20 20');
+        star.setAttribute('class', 'paper-star');
+        star.style.setProperty('--x', starCoords[st][0] + '%');
+        star.style.setProperty('--y', starCoords[st][1] + '%');
+        star.style.setProperty('--sz', (7 + (st % 3) * 3) + 'px');
+        star.style.setProperty('--dur', (2.4 + (st % 4) * 0.7) + 's');
+        star.style.setProperty('--del', (st * 0.35) + 's');
+        star.innerHTML = '<polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#f3d78a"/>';
+        nightLayer.appendChild(star);
+      }
+    }
+
+    if (!window.fetch) return;
+    CFG.fetchWithTimeout(CFG.WEATHER_URL, {}, 8000).then(function (r) { return r.json(); }).then(function (data) {
+      if (!data || !data.current) return;
+      var temp = Math.round(data.current.temperature_2m);
+      var code = Number(data.current.weather_code);
+      var isDay = Number(data.current.is_day) === 1;
+      var mode = 'cloudy';
+      var desc = 'Cloudy';
+
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+        mode = 'snow'; desc = 'Snow';
+      } else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) {
+        mode = 'rain'; desc = 'Rain';
+      } else if (code <= 1) {
+        mode = isDay ? 'sun' : 'night';
+        desc = isDay ? 'Clear' : 'Clear Night';
+      } else if (code === 2) {
+        mode = 'cloudy'; desc = 'Partly Cloudy';
+      } else if (code === 45 || code === 48) {
+        mode = 'cloudy'; desc = 'Foggy';
+      }
+
+      if (!reduceMotion) heroPageEl.setAttribute('data-weather', mode);
+      if (badgeText && badgeEl) {
+        badgeText.textContent = 'Vaughan \u00B7 ' + temp + '\u00B0C ' + desc;
+        badgeEl.hidden = false;
+      }
+    }).catch(function () {});
+  })();
+
+  /* ---- Toast ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3000);
+  }
+
+  /* ---- Exact Diagonal Bottom-Right Page Peel Geometry ---- */
+  function applyPeelGeometry(pageEl, s, theme) {
+    var W = stage.clientWidth || 560;
+    var H = stage.clientHeight || 680;
+    peelSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    if (s <= 0.5) {
+      pageEl.style.clipPath = '';
+      peelFlap.setAttribute('points', '');
+      peelCrease.setAttribute('x1', '0');
+      peelCrease.setAttribute('y1', '0');
+      peelCrease.setAttribute('x2', '0');
+      peelCrease.setAttribute('y2', '0');
+      return;
+    }
+
+    var C = W + H - s;
+    /* Points where fold line x + y = C intersects card rectangle [0..W, 0..H] */
+    var pA, pB;
+    if (s <= H) {
+      pA = [W, H - s];
+    } else {
+      pA = [Math.max(0, W - (s - H)), 0];
+    }
+    if (s <= W) {
+      pB = [W - s, H];
+    } else {
+      pB = [0, Math.max(0, H - (s - W))];
+    }
+
+    /* Remaining visible polygon of the top peeling sheet */
+    var keepPts = [[0, 0]];
+    if (s <= H) {
+      keepPts.push([W, 0], pA);
+    } else {
+      keepPts.push(pA);
+    }
+    keepPts.push(pB);
+    if (s <= W) {
+      keepPts.push([0, H]);
+    }
+    var clipStr = 'polygon(' + keepPts.map(function (pt) {
+      return pt[0].toFixed(1) + 'px ' + pt[1].toFixed(1) + 'px';
+    }).join(', ') + ')';
+    pageEl.style.clipPath = clipStr;
+
+    /* Reflected peeled-off portion across fold line x + y = C -> (C - y, C - x) */
+    function reflect(pt) {
+      return [C - pt[1], C - pt[0]];
+    }
+    var peeledCorners = [];
+    if (s <= H && s <= W) {
+      peeledCorners = [pA, [W, H], pB];
+    } else if (s > W && s <= H) {
+      peeledCorners = [pA, [W, H], [0, H], pB];
+    } else if (s <= W && s > H) {
+      peeledCorners = [pA, [W, 0], [W, H], pB];
+    } else {
+      peeledCorners = [pA, [W, 0], [W, H], [0, H], pB];
+    }
+    var flapPts = peeledCorners.map(reflect);
+    peelFlap.setAttribute('fill', theme === 'dark' ? 'url(#flap-grad-dark)' : 'url(#flap-grad-ivory)');
+    peelFlap.setAttribute('points', flapPts.map(function (pt) {
+      return pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+    }).join(' '));
+    peelCrease.setAttribute('x1', pA[0].toFixed(1));
+    peelCrease.setAttribute('y1', pA[1].toFixed(1));
+    peelCrease.setAttribute('x2', pB[0].toFixed(1));
+    peelCrease.setAttribute('y2', pB[1].toFixed(1));
+  }
+
+  /* ---- Update Resting Corner Peek (Shows Real Next Page Peeking Underneath!) ---- */
+  function updateRestingCorner() {
+    if (isAnimating) return;
+    var active = pages[currentIndex];
+    var nextIdx = currentIndex < pages.length - 1 ? currentIndex + 1 : 0;
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.remove('is-under', 'is-peeling');
+      if (i !== currentIndex) pages[i].style.clipPath = '';
+    }
+    if (nextIdx !== currentIndex) {
+      pages[nextIdx].classList.add('is-under');
+      pages[nextIdx].classList.remove('cut-waiting');
+    }
+    var restSize = cornerHover ? 74 : 46;
+    applyPeelGeometry(active, reduceMotion ? 0 : restSize, active.getAttribute('data-theme'));
+
+    turnHint.textContent = currentIndex < pages.length - 1
+      ? pageNames[nextIdx] + ' \u203A'
+      : 'Start \u203A';
+    prevBtn.classList.toggle('hidden-btn', currentIndex === 0);
+
+    for (var t = 0; t < tabBtns.length; t++) {
+      var isAct = t === currentIndex;
+      tabBtns[t].classList.toggle('active', isAct);
+      tabBtns[t].setAttribute('aria-selected', isAct ? 'true' : 'false');
+    }
+    document.documentElement.style.setProperty('--bg-shift', (currentIndex / Math.max(1, pages.length - 1)).toFixed(3));
+  }
+
+  /* ---- Trigger Slow Reverse Cut-Out Cardstock Assembly on a Page ---- */
+  function playCutoutAssembly(pageEl) {
+    if (reduceMotion) {
+      pageEl.classList.remove('cut-waiting');
+      return;
+    }
+    pageEl.classList.add('cut-waiting');
+    void pageEl.offsetWidth;
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        pageEl.classList.remove('cut-waiting');
+      }, 60);
+    });
+  }
+
+  /* ---- Slow Bottom-Right Page Peel Transition ---- */
+  function peelToPage(targetIdx, reverse) {
+    if (isAnimating || targetIdx === currentIndex || targetIdx < 0 || targetIdx >= pages.length) return;
+    isAnimating = true;
+    turnCorner.classList.add('hidden-corner');
+
+    var fromPage = pages[currentIndex];
+    var toPage = pages[targetIdx];
+    toPage.scrollTop = 0;
+
+    if (reduceMotion) {
+      fromPage.classList.remove('is-active', 'is-peeling');
+      fromPage.style.clipPath = '';
+      toPage.classList.remove('is-under', 'cut-waiting');
+      toPage.classList.add('is-active');
+      currentIndex = targetIdx;
+      isAnimating = false;
+      turnCorner.classList.remove('hidden-corner');
+      updateRestingCorner();
+      return;
+    }
+
+    var W = stage.clientWidth || 560;
+    var H = stage.clientHeight || 680;
+    var maxS = W + H + 12;
+    var duration = 1220; /* Slow, weighted luxury cardstock peel */
+    var startTime = null;
+    var assemblyTriggered = false;
+
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.remove('is-under', 'is-peeling', 'is-active');
+      pages[i].style.clipPath = '';
+    }
+
+    if (!reverse) {
+      /* Forward peel: current page peels UP from bottom-right to reveal next page underneath */
+      toPage.classList.add('is-under', 'cut-waiting');
+      fromPage.classList.add('is-peeling');
+      var fromTheme = fromPage.getAttribute('data-theme');
+      var startS = cornerHover ? 74 : 46;
+
+      function stepForward(ts) {
+        if (!startTime) startTime = ts;
+        var t = Math.min(1, (ts - startTime) / duration);
+        /* Weighted paper-lift easing: gentle slow start, fluid sweep, soft finish */
+        var eased = t < 0.5 ? 2.4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        eased = Math.min(1, Math.max(0, eased));
+        var s = startS + (maxS - startS) * eased;
+        applyPeelGeometry(fromPage, s, fromTheme);
+
+        if (!assemblyTriggered && t > 0.42) {
+          assemblyTriggered = true;
+          playCutoutAssembly(toPage);
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(stepForward);
+        } else {
+          fromPage.classList.remove('is-peeling');
+          fromPage.style.clipPath = '';
+          toPage.classList.remove('is-under');
+          toPage.classList.add('is-active');
+          currentIndex = targetIdx;
+          isAnimating = false;
+          turnCorner.classList.remove('hidden-corner');
+          updateRestingCorner();
+        }
+      }
+      requestAnimationFrame(stepForward);
+    } else {
+      /* Reverse peel: previous page peels gently back DOWN from top-left to bottom-right */
+      fromPage.classList.add('is-under');
+      toPage.classList.add('is-peeling');
+      toPage.classList.remove('cut-waiting');
+      var toTheme = toPage.getAttribute('data-theme');
+
+      function stepBack(ts) {
+        if (!startTime) startTime = ts;
+        var t = Math.min(1, (ts - startTime) / (duration * 0.9));
+        var eased = 1 - Math.pow(1 - t, 3);
+        var s = maxS * (1 - eased) + 46 * eased;
+        applyPeelGeometry(toPage, s, toTheme);
+
+        if (t < 1) {
+          requestAnimationFrame(stepBack);
+        } else {
+          fromPage.classList.remove('is-under');
+          toPage.classList.remove('is-peeling');
+          toPage.classList.add('is-active');
+          currentIndex = targetIdx;
+          isAnimating = false;
+          turnCorner.classList.remove('hidden-corner');
+          updateRestingCorner();
+          playCutoutAssembly(toPage);
+        }
+      }
+      requestAnimationFrame(stepBack);
+    }
+  }
+
+  /* ---- Bottom-Right Corner Hover & Click ---- */
+  turnCorner.addEventListener('mouseenter', function () {
+    cornerHover = true;
+    updateRestingCorner();
+  });
+  turnCorner.addEventListener('mouseleave', function () {
+    cornerHover = false;
+    updateRestingCorner();
+  });
+  turnCorner.addEventListener('click', function () {
+    var nextIdx = currentIndex < pages.length - 1 ? currentIndex + 1 : 0;
+    peelToPage(nextIdx, false);
+  });
+
+  prevBtn.addEventListener('click', function () {
+    if (currentIndex > 0) peelToPage(currentIndex - 1, true);
+  });
+
+  /* ---- Top Stepper Tabs & Jump Buttons ---- */
+  for (var tb = 0; tb < tabBtns.length; tb++) {
+    tabBtns[tb].addEventListener('click', function () {
+      var idx = parseInt(this.getAttribute('data-page'), 10);
+      peelToPage(idx, idx < currentIndex);
+    });
+  }
+  var jumpBtns = document.querySelectorAll('[data-jump-page]');
+  for (var jb = 0; jb < jumpBtns.length; jb++) {
+    jumpBtns[jb].addEventListener('click', function () {
+      var idx = parseInt(this.getAttribute('data-jump-page'), 10);
+      peelToPage(idx, idx < currentIndex);
+    });
+  }
+
+  /* ---- Keyboard Arrow Navigation for Deck Tabs ---- */
+  var tabList = document.getElementById('deck-tabs');
+  if (tabList) {
+    tabList.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      var next = currentIndex;
+      if (e.key === 'ArrowRight') next = (currentIndex + 1) % pages.length;
+      else if (e.key === 'ArrowLeft') next = (currentIndex - 1 + pages.length) % pages.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = pages.length - 1;
+      tabBtns[next].focus();
+      peelToPage(next, next < currentIndex);
+    });
+  }
+
+  /* ---- Scroll Wheel & Touch Swipe on the Same Card to Peel to Next/Previous Page ---- */
+  var wheelLock = 0;
+  stage.addEventListener('wheel', function (e) {
+    if (isAnimating) { e.preventDefault(); return; }
+    var nowMs = Date.now();
+    if (nowMs - wheelLock < 700) return;
+    var active = pages[currentIndex];
+    var atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 6;
+    var atTop = active.scrollTop <= 4;
+    if (e.deltaY > 28 && atBottom && currentIndex < pages.length - 1) {
+      e.preventDefault();
+      wheelLock = nowMs;
+      peelToPage(currentIndex + 1, false);
+    } else if (e.deltaY < -28 && atTop && currentIndex > 0) {
+      e.preventDefault();
+      wheelLock = nowMs;
+      peelToPage(currentIndex - 1, true);
+    }
+  }, { passive: false });
+
+  var touchStartY = 0, touchStartX = 0, touchInField = false;
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length) {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      touchInField = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT');
+    }
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (isAnimating || touchInField || !e.changedTouches || !e.changedTouches.length) return;
+    var dy = touchStartY - e.changedTouches[0].clientY;
+    var dx = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    var active = pages[currentIndex];
+    var atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 8;
+    var atTop = active.scrollTop <= 6;
+    if (dy > 55 && atBottom && currentIndex < pages.length - 1) {
+      peelToPage(currentIndex + 1, false);
+    } else if (dy < -55 && atTop && currentIndex > 0) {
+      peelToPage(currentIndex - 1, true);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateRestingCorner);
+
+  /* ---- Initial Opening: Play Slow Reverse Cut-Out Assembly on Hero ---- */
+  updateRestingCorner();
+  playCutoutAssembly(pages[0]);
+
+  /* ---- Clipboard helper ---- */
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(successMsg);
+      }).catch(function () { fallbackCopy(text, successMsg); });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Copy not supported.'); }
+    ta.remove();
+  }
+  var copyBtns = document.querySelectorAll('.copy-chip[data-copy]');
+  for (var c = 0; c < copyBtns.length; c++) {
+    copyBtns[c].addEventListener('click', function () {
+      copyText(this.getAttribute('data-copy'), (this.getAttribute('data-label') || 'Copied') + ' copied to clipboard.');
+    });
+  }
+
+  /* ---- Share Card buttons ---- */
+  var shareBtns = document.querySelectorAll('.share-btn');
+  for (var s = 0; s < shareBtns.length; s++) {
+    shareBtns[s].addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Mustjab Qasim Kang — Murabbi Silsila, Vaughan',
+          text: 'Contact card for Mustjab Qasim Kang (Murabbi Silsila, Vaughan).',
+          url: CARD_URL
+        }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') copyText(CARD_URL, 'Contact card link copied to share.');
+        });
+      } else {
+        copyText(CARD_URL, 'Contact card link copied to share.');
+      }
+    });
+  }
+
+  /* ---- Single-source vCard 3.0 download ---- */
+  function buildVCard() {
+    return [
+      'BEGIN:VCARD', 'VERSION:3.0', 'N:Kang;Mustjab Qasim;;;', 'FN:Mustjab Qasim Kang',
+      "ORG:Ahmadiyya Muslim Jama'at Canada", 'TITLE:Murabbi Silsila, Vaughan',
+      'TEL;TYPE=CELL:+1-416-371-5792', 'EMAIL;TYPE=WORK:mustjab.qasim@ahmadiyya.ca',
+      'ADR;TYPE=WORK:;;Vaughan;Ontario;;;Canada',
+      'URL:' + CARD_URL,
+      "NOTE:Murabbi Silsila in Vaughan, Canada. Leads Jumu'ah prayers and teaches the weekly Qur'an class for Kleinburg North & South.",
+      'END:VCARD'
+    ].join('\r\n') + '\r\n';
+  }
+  function downloadVCard() {
+    var blob = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Mustjab-Qasim-Kang.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    showToast('Contact file downloaded — open it to save.');
+  }
+  var saveBtns = document.querySelectorAll('.save-btn');
+  for (var i = 0; i < saveBtns.length; i++) saveBtns[i].addEventListener('click', downloadVCard);
+
+  /* ---- WhatsApp Message Composer ---- */
+  var selectedTopic = 'Pastoral Support';
+  var topicPills = document.querySelectorAll('.topic-pill');
+  for (var t = 0; t < topicPills.length; t++) {
+    topicPills[t].addEventListener('click', function () {
+      for (var j = 0; j < topicPills.length; j++) topicPills[j].classList.remove('active');
+      this.classList.add('active');
+      selectedTopic = this.getAttribute('data-topic') || 'General Inquiry';
+    });
+  }
+  function buildWhatsAppText() {
+    var name = (document.getElementById('msg-name').value || '').trim();
+    var halqa = (document.getElementById('msg-halqa').value || '').trim();
+    var note = (document.getElementById('msg-note').value || '').trim();
+    var parts = ['Assalamu alaikum'];
+    if (name && halqa) parts.push('My name is ' + name + ' (' + halqa + ').');
+    else if (name) parts.push('My name is ' + name + '.');
+    else if (halqa) parts.push('I am reaching out from ' + halqa + '.');
+    parts.push('Topic: ' + selectedTopic + '.');
+    if (note) parts.push(note);
+    return parts.join('\n');
+  }
+  var sendWaBtn = document.getElementById('send-wa-btn');
+  if (sendWaBtn) {
+    sendWaBtn.addEventListener('click', function () {
+      window.open('https://wa.me/14163715792?text=' + encodeURIComponent(buildWhatsAppText()), '_blank', 'noopener');
+      showToast('Opening WhatsApp with your prepared message.');
+    });
+  }
+  var copyWaBtn = document.getElementById('copy-wa-btn');
+  if (copyWaBtn) {
+    copyWaBtn.addEventListener('click', function () { copyText(buildWhatsAppText(), 'Message draft copied to clipboard.'); });
+  }
+
+  /* ---- Weekly Schedule: Today Pop-Out Tab (America/Toronto) ---- */
+  var vaughanToday = CFG.getVaughanToday();
+  var todayName = vaughanToday.weekday;
+  var todayIso = vaughanToday.iso;
+
+  var scheduleList = document.getElementById('schedule-list');
+  if (scheduleList) {
+    var untilEntries = scheduleList.querySelectorAll('[data-show-until]');
+    for (var u = 0; u < untilEntries.length; u++) {
+      if (todayIso && todayIso > untilEntries[u].getAttribute('data-show-until')) untilEntries[u].remove();
+    }
+
+    var rows = scheduleList.querySelectorAll('.schedule-row');
+    for (var r = 0; r < rows.length; r++) {
+      if (rows[r].getAttribute('data-day') === todayName) {
+        rows[r].classList.add('is-today');
+        var popTab = document.createElement('span');
+        popTab.className = 'today-pop-tab';
+        popTab.textContent = 'Today';
+        rows[r].insertBefore(popTab, rows[r].firstChild);
+      }
+    }
+  }
+
+  /* ---- Live Latest Answers Preview ---- */
+  var escHtml = CFG.escHtml;
+  var slugify = CFG.slugify;
+  var recentWrap = document.getElementById('recent-answers');
+  var recentList = document.getElementById('recent-answers-list');
+  var recentCount = document.getElementById('recent-count');
+  if (recentWrap && recentList && window.fetch) {
+    var sheetUrl = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Published';
+    CFG.fetchWithTimeout(sheetUrl, {}, 9000).then(function (r) { return r.text(); }).then(function (text) {
+      var rows = CFG.parseGvizRows(text);
+      var published = rows.map(function (c) {
+        return { publish: c[0], category: c[2], title: c[3], answer: c[7], slug: slugify(c[3]) };
+      }).filter(function (a) {
+        return /^y(es)?$/i.test((a.publish || '').trim()) && a.title && a.answer;
+      }).reverse();
+      if (!published.length) return;
+      if (recentCount) recentCount.textContent = published.length + (published.length === 1 ? ' answer' : ' answers');
+      recentList.innerHTML = published.slice(0, 3).map(function (a) {
+        return '<a class="recent-item" href="' + ANSWERS_BASE + '?answer=' + encodeURIComponent(a.slug) + '#answers" target="_blank" rel="noopener noreferrer">' +
+          '<span><span class="recent-cat">' + escHtml(a.category || 'Answers') + '</span>' +
+          '<span class="recent-title">' + escHtml(a.title) + '</span></span>' +
+          '<svg class="recent-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
+          '</a>';
+      }).join('');
+      recentWrap.hidden = false;
+    }).catch(function () {});
+  }
+})();
+</script>
+<script>
+/* Images are view-only: block right-click save and drag-out on images */
+document.addEventListener('contextmenu', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('dragstart', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+</script>
+</body>
+</html>
