@@ -1379,7 +1379,7 @@
     overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
   }
   .family-schedule-banner {
-    position: sticky; top: 8px; z-index: 6;
+    position: relative; z-index: 6;
     margin: 0 0 16px; padding: 18px 18px 16px; text-align: center;
     color: var(--ink); border-radius: 18px;
     background:
@@ -2565,9 +2565,9 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.c
         return;
       }
       var ch = MESSAGE.charAt(i - 1);
-      var delay = 24;
-      if (ch === '.' || ch === '!') delay = 340;
-      else if (ch === ',') delay = 170;
+      var delay = 17;
+      if (ch === '.' || ch === '!') delay = 260;
+      else if (ch === ',') delay = 120;
       setTimeout(step, delay);
     }
     setTimeout(step, 420);
