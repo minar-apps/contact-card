@@ -1292,6 +1292,143 @@
 
   /* Images are view-only: no long-press save, drag or selection */
   img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+
+  /* ---- Family Weekend pop banner + schedule banner ---- */
+  .family-pop[hidden], .family-schedule-banner[hidden] { display: none !important; }
+  .family-pop {
+    position: fixed; inset: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    background: rgba(10, 10, 12, 0.62);
+    backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    animation: familyFadeIn 0.35s ease both;
+  }
+  .family-pop.is-closing { animation: familyFadeOut 0.28s ease both; }
+  .family-pop-card {
+    position: relative; width: min(440px, 100%);
+    padding: 30px 26px 24px; text-align: center;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 50% -30%, rgba(243,215,138,0.55), rgba(243,215,138,0) 55%),
+      linear-gradient(165deg, #fffdf6 0%, var(--ivory-card) 55%, #f3ecd9 100%);
+    border: 1px solid rgba(159,119,40,0.65);
+    outline: 1px solid rgba(212,175,55,0.35); outline-offset: -7px;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 0 6px rgba(212,175,55,0.10);
+    animation: familySpringPop 0.72s cubic-bezier(0.22,1.4,0.36,1) both;
+  }
+  .family-pop.is-closing .family-pop-card { animation: familyPopOut 0.28s ease both; }
+  .family-pop-card::before {
+    content: ""; position: absolute; top: 0; left: 26px; right: 26px; height: 5px;
+    border-radius: 0 0 8px 8px; background: var(--foil);
+  }
+  .family-pop-icon {
+    width: 54px; height: 54px; margin: 2px auto 10px;
+    display: grid; place-items: center; border-radius: 50%;
+    color: #5c430f; background: var(--foil);
+    box-shadow: 0 10px 22px rgba(138,100,32,0.35), inset 0 1px 0 rgba(255,255,255,0.75);
+    animation: familyCascade 0.55s cubic-bezier(0.22,1.4,0.36,1) 0.08s both;
+  }
+  .family-pop-icon svg { width: 27px; height: 27px; }
+  .family-pop-kicker {
+    margin: 0; font-size: 0.64rem; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep);
+    animation: familyCascade 0.5s ease 0.16s both;
+  }
+  .family-pop-title {
+    margin: 4px 0 2px; font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.15rem; line-height: 1.05; font-weight: 700; color: #211c10;
+    animation: familyCascade 0.5s ease 0.24s both;
+  }
+  .family-pop-sub {
+    margin: 0 0 14px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #7a6a45;
+    animation: familyCascade 0.5s ease 0.32s both;
+  }
+  .family-typed-wrap { min-height: 7.2em; animation: familyCascade 0.5s ease 0.4s both; }
+  .family-typed { margin: 0; font-size: 1.02rem; line-height: 1.65; color: #35301f; }
+  .family-caret {
+    display: inline-block; width: 2px; height: 1.05em; margin-left: 2px;
+    vertical-align: -0.16em; background: var(--gold-deep);
+    animation: familyCaret 0.85s steps(1) infinite;
+  }
+  .family-caret.done { animation: none; opacity: 0; transition: opacity 0.5s ease 0.8s; }
+  .family-pop-close {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: 38px; height: 38px; border: 1px solid rgba(212,175,55,0.7);
+    border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: #191a1e; color: var(--gold-light);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+    transition: transform 0.18s cubic-bezier(0.22,1.6,0.36,1), background 0.18s ease;
+  }
+  .family-pop-close svg { width: 17px; height: 17px; }
+  .family-pop-close:hover { transform: scale(1.08) rotate(4deg); }
+  .family-pop-close:active { transform: scale(0.86, 0.92); }
+  .family-pop-btn {
+    margin-top: 18px; padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 0.92rem; font-weight: 800; color: #241b05;
+    background: var(--foil);
+    box-shadow: 0 12px 26px rgba(138,100,32,0.35), inset 0 1px 0 rgba(255,255,255,0.8);
+    transition: transform 0.18s cubic-bezier(0.22,1.6,0.36,1), box-shadow 0.18s ease;
+    animation: familyCascade 0.5s ease 0.5s both;
+  }
+  .family-pop-btn:hover { transform: translateY(-2px) scale(1.03); }
+  .family-pop-btn:active { transform: scale(0.94, 0.9); }
+  .family-sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .family-schedule-banner {
+    position: sticky; top: 8px; z-index: 6;
+    margin: 0 0 16px; padding: 18px 18px 16px; text-align: center;
+    color: var(--ink); border-radius: 18px;
+    background:
+      radial-gradient(circle at 50% -40%, rgba(243,215,138,0.6), rgba(243,215,138,0) 58%),
+      linear-gradient(165deg, #fffdf6 0%, var(--ivory-card) 60%, #f3ecd9 100%);
+    border: 1px solid rgba(159,119,40,0.7);
+    outline: 1px solid rgba(212,175,55,0.35); outline-offset: -6px;
+    box-shadow: 0 18px 38px rgba(0,0,0,0.5);
+    animation: familySpringPop 0.65s cubic-bezier(0.22,1.4,0.36,1) both;
+  }
+  .family-schedule-banner .family-pop-title { font-size: 1.7rem; }
+  .family-schedule-banner .family-typed-wrap { min-height: 0; }
+  .family-schedule-banner .family-typed { font-size: 0.95rem; }
+  .schedule-row.is-cancelled { opacity: 0.78; }
+  .schedule-row.is-cancelled .status,
+  .schedule-row.is-cancelled .where {
+    text-decoration: line-through; text-decoration-color: rgba(243,215,138,0.9);
+    text-decoration-thickness: 2px;
+  }
+  .cancelled-pop-tab {
+    position: absolute; top: -12px; right: 12px; z-index: 2;
+    padding: 2px 10px; background: #7c2d22; color: #fff3e8;
+    border: 1px solid rgba(255,205,170,0.55);
+    font-size: 0.58rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.6);
+    animation: familyCascade 0.45s cubic-bezier(0.22,1.5,0.36,1) both;
+  }
+  @keyframes familyFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes familyFadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes familySpringPop {
+    0% { opacity: 0; transform: translateY(34px) scale(0.86, 0.92); }
+    55% { opacity: 1; transform: translateY(-6px) scale(1.03, 0.98); }
+    75% { transform: translateY(2px) scale(0.995, 1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1, 1); }
+  }
+  @keyframes familyPopOut {
+    to { opacity: 0; transform: translateY(18px) scale(0.92, 0.95); }
+  }
+  @keyframes familyCascade {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes familyCaret { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .family-pop, .family-pop-card, .family-pop-icon, .family-pop-kicker,
+    .family-pop-title, .family-pop-sub, .family-typed-wrap, .family-pop-btn,
+    .family-schedule-banner, .cancelled-pop-tab { animation: none !important; }
+    .family-caret { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1564,6 +1701,18 @@
               </div>
             </div>
 
+
+            <div class="family-schedule-banner" id="family-schedule-banner" hidden>
+              <div class="family-pop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M12 17.5s-2.6-1.7-2.6-3.4c0-.9.7-1.6 1.5-1.6.5 0 .9.3 1.1.7.2-.4.6-.7 1.1-.7.8 0 1.5.7 1.5 1.6 0 1.7-2.6 3.4-2.6 3.4z"/></svg></div>
+              <p class="family-pop-kicker">A little note from me</p>
+              <h3 class="family-pop-title">Family Weekend</h3>
+              <p class="family-pop-sub">Friday to Sunday cancelled &middot; back Monday</p>
+              <div class="family-typed-wrap">
+                <p class="family-sr-only">Assalamo ‘alaikum! It’s family weekend, so I’m putting my phone down and spending time with my family. You should too. Go make some memories, the group chats can survive without us for a bit. See you after the weekend, InshaAllah.</p>
+                <p class="family-typed" aria-hidden="true"><span id="family-schedule-typed"></span><span class="family-caret" id="family-schedule-caret"></span></p>
+              </div>
+            </div>
+
             <div class="schedule-header-row">
               <div>
                 <p class="kicker cut-piece" data-cut="drop" style="--d:0.2s">Halqa Focus &amp; Activities</p>
@@ -1757,6 +1906,24 @@
       Ask
     </button>
   </nav>
+</div>
+
+
+<div class="family-pop" id="family-weekend-pop" hidden>
+  <div class="family-pop-card" role="dialog" aria-modal="true" aria-labelledby="family-pop-title">
+    <button type="button" class="family-pop-close" id="family-pop-close" aria-label="Close family weekend message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="family-pop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M12 17.5s-2.6-1.7-2.6-3.4c0-.9.7-1.6 1.5-1.6.5 0 .9.3 1.1.7.2-.4.6-.7 1.1-.7.8 0 1.5.7 1.5 1.6 0 1.7-2.6 3.4-2.6 3.4z"/></svg></div>
+    <p class="family-pop-kicker">A little note from me</p>
+    <h2 class="family-pop-title" id="family-pop-title">Family Weekend</h2>
+    <p class="family-pop-sub">Friday to Sunday cancelled &middot; back Monday</p>
+    <div class="family-typed-wrap">
+      <p class="family-sr-only">Assalamo ‘alaikum! It’s family weekend, so I’m putting my phone down and spending time with my family. You should too. Go make some memories, the group chats can survive without us for a bit. See you after the weekend, InshaAllah.</p>
+      <p class="family-typed" aria-hidden="true"><span id="family-pop-typed"></span><span class="family-caret" id="family-pop-caret"></span></p>
+    </div>
+    <button type="button" class="family-pop-btn" id="family-pop-btn">Enjoy your family time</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2356,6 +2523,121 @@
 /* Images are view-only: block right-click save and drag-out on images */
 document.addEventListener('contextmenu', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
 document.addEventListener('dragstart', function (e) { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+</script>
+
+<script>
+/* Family Weekend: Fri 2026-12-25 to Sun 2026-12-27 (America/Toronto).
+   Banner and cancellations remove themselves on Monday 2026-12-28. */
+(function () {
+  var START = '2026-12-25';
+  var END = '2026-12-27';
+  var MESSAGE = "Assalamo \u2018alaikum! It\u2019s family weekend, so I\u2019m putting my phone down and spending time with my family. You should too. Go make some memories, the group chats can survive without us for a bit. See you after the weekend, InshaAllah.";
+  var todayIso = '';
+  try {
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    var byType = {};
+    parts.forEach(function (part) { byType[part.type] = part.value; });
+    todayIso = byType.year + '-' + byType.month + '-' + byType.day;
+  } catch (e) {
+    todayIso = new Date().toISOString().slice(0, 10);
+  }
+  if (todayIso < START || todayIso > END) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeInto(el, caret, done) {
+    if (!el) return;
+    if (reduceMotion) {
+      el.textContent = MESSAGE;
+      if (caret) caret.classList.add('done');
+      if (done) done();
+      return;
+    }
+    var i = 0;
+    function step() {
+      i += 1;
+      el.textContent = MESSAGE.slice(0, i);
+      if (i >= MESSAGE.length) {
+        if (caret) caret.classList.add('done');
+        if (done) done();
+        return;
+      }
+      var ch = MESSAGE.charAt(i - 1);
+      var delay = 24;
+      if (ch === '.' || ch === '!') delay = 340;
+      else if (ch === ',') delay = 170;
+      setTimeout(step, delay);
+    }
+    setTimeout(step, 420);
+  }
+
+  /* Schedule: pinned banner on top, Fri/Sat/Sun marked cancelled */
+  var scheduleBanner = document.getElementById('family-schedule-banner');
+  if (scheduleBanner) {
+    scheduleBanner.hidden = false;
+    var scheduleTyped = false;
+    var startScheduleTyping = function () {
+      if (scheduleTyped) return;
+      scheduleTyped = true;
+      typeInto(document.getElementById('family-schedule-typed'),
+               document.getElementById('family-schedule-caret'));
+    };
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            startScheduleTyping();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(scheduleBanner);
+    } else {
+      startScheduleTyping();
+    }
+  }
+
+  var cancelledDays = { Friday: true, Saturday: true, Sunday: true };
+  document.querySelectorAll('.schedule-row').forEach(function (row) {
+    if (!cancelledDays[row.getAttribute('data-day')]) return;
+    row.classList.add('is-cancelled');
+    var tab = document.createElement('span');
+    tab.className = 'cancelled-pop-tab';
+    tab.textContent = 'Cancelled';
+    row.appendChild(tab);
+  });
+
+  var glance = document.getElementById('today-glance-summary');
+  if (glance) glance.textContent = 'Family weekend: Friday to Sunday cancelled. Back Monday, InshaAllah.';
+
+  /* Pop banner on open, closable with the X (or the button / backdrop / Escape) */
+  var pop = document.getElementById('family-weekend-pop');
+  if (!pop) return;
+  var closed = false;
+  function closePop() {
+    if (closed) return;
+    closed = true;
+    pop.classList.add('is-closing');
+    setTimeout(function () { pop.hidden = true; }, reduceMotion ? 0 : 300);
+  }
+  document.getElementById('family-pop-close').addEventListener('click', closePop);
+  document.getElementById('family-pop-btn').addEventListener('click', closePop);
+  pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) closePop();
+  });
+
+  setTimeout(function () {
+    if (closed) return;
+    pop.hidden = false;
+    typeInto(document.getElementById('family-pop-typed'),
+             document.getElementById('family-pop-caret'));
+    var closeBtn = document.getElementById('family-pop-close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }, reduceMotion ? 150 : 650);
+})();
 </script>
 </body>
 </html>
