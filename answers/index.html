@@ -519,6 +519,7 @@
 
   /* Images are view-only: no long-press save, drag or selection */
   img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .answer-figure { margin: 28px 0; } .answer-figure img { width: 100%; height: auto; display: block; border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -670,6 +671,8 @@
       b = b.trim();
       if (!b) return '';
       if (b.indexOf('## ') === 0) { sectionNo++; return '<h3 id="section-' + sectionNo + '">' + inline(b.slice(3).trim()) + '</h3>'; }
+      var img = b.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (img) return '<figure class="answer-figure"><img src="' + esc(img[2].trim()) + '" alt="' + esc(img[1]) + '" loading="lazy"></figure>';
       if (b.indexOf('> ') === 0) return '<blockquote><p>' + inline(b.replace(/^>\s?/gm, '')) + '</p></blockquote>';
       return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
     }).join('');
