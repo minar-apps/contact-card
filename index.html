@@ -1741,7 +1741,7 @@
                 </li>
                 <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.82s" data-day="Thursday">
                   <div class="day">Thursday<p class="focus">Halqa Focus &mdash; Woodbridge West</p></div>
-                  <div><p class="status">Isha</p><p class="where">Woodbridge West</p></div>
+                  <div><p class="status" data-hide-until="2026-12-31">Isha</p><p class="where" data-hide-until="2026-12-31">Woodbridge West</p><p class="status" data-show-until="2026-12-31">Out of Station</p><p class="where" data-show-until="2026-12-31">Atfal New Year&rsquo;s Programme</p></div>
                 </li>
                 <li class="schedule-row cut-piece" data-cut="slot" style="--d:0.94s" data-day="Friday">
                   <div class="day">Friday</div>
@@ -2468,6 +2468,10 @@
     var untilEntries = scheduleList.querySelectorAll('[data-show-until]');
     for (var u = 0; u < untilEntries.length; u++) {
       if (todayIso && todayIso > untilEntries[u].getAttribute('data-show-until')) untilEntries[u].remove();
+    var hideEntries = scheduleList.querySelectorAll('[data-hide-until]');
+    for (var h = 0; h < hideEntries.length; h++) {
+      if (todayIso && todayIso <= hideEntries[h].getAttribute('data-hide-until')) hideEntries[h].remove();
+    }
     }
 
     var rows = scheduleList.querySelectorAll('.schedule-row');
